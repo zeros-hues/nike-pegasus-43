@@ -1,0 +1,153 @@
+"use client";
+
+import React from "react";
+import {
+  COMMON_FACTORS,
+  PRODUCT_META,
+  VERIFIED_REVIEWS,
+} from "@/data/pegasus43";
+
+interface ReviewsSectionProps {
+  onReadAllReviews: () => void;
+}
+
+export function ReviewsSection({ onReadAllReviews }: ReviewsSectionProps) {
+  const topReviews = VERIFIED_REVIEWS.slice(0, 2);
+
+  return (
+    <section
+      id="reviews-section"
+      aria-label="Customer reviews and fit scale"
+      className="w-full px-4 pt-7 pb-8 bg-[#FFFFFF] border-t border-[#E5E5E5]"
+    >
+      {/* Header Row */}
+      <div className="flex items-center justify-between mb-5">
+        <h2 className="text-[20px] leading-[26px] font-semibold text-[#111111] tracking-[-0.01em] tabular-nums">
+          Reviews ({PRODUCT_META.reviewCount})
+        </h2>
+
+        <div className="flex items-center gap-1.5">
+          <span className="inline-flex items-center gap-0.5" aria-hidden="true">
+            {[0, 1, 2, 3, 4].map((starIdx) => (
+              <svg
+                key={starIdx}
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="#111111"
+              >
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+            ))}
+          </span>
+          <span className="text-[15px] leading-[20px] font-bold text-[#111111] tabular-nums">
+            {PRODUCT_META.ratingAverage.toFixed(1)}
+          </span>
+        </div>
+      </div>
+
+      {/* Fit Scale Card */}
+      <div
+        aria-label="Fit scale: True to Size"
+        className="bg-[#F5F5F5] p-4 rounded-none mb-5"
+      >
+        <div className="flex items-center justify-between mb-3.5">
+          <span className="text-[13px] leading-[18px] font-medium text-[#4B4B4D]">
+            Fit Consensus
+          </span>
+          <span className="text-[14px] leading-[18px] font-semibold text-[#111111]">
+            True to Size
+          </span>
+        </div>
+
+        <div className="relative h-[6px] w-full bg-[#CACACB] flex items-center">
+          <span className="absolute left-0 w-[2px] h-[10px] bg-[#9E9EA0]" />
+          <span className="absolute left-1/2 -translate-x-1/2 w-[12px] h-[12px] rounded-full bg-[#111111] ring-2 ring-[#F5F5F5]" />
+          <span className="absolute right-0 w-[2px] h-[10px] bg-[#9E9EA0]" />
+        </div>
+
+        <div className="mt-3 flex items-center justify-between text-[13px] leading-[18px] text-[#4B4B4D]">
+          <span>Runs Small</span>
+          <span className="font-semibold text-[#111111]">True to Size</span>
+          <span>Runs Large</span>
+        </div>
+      </div>
+
+      {/* Common Factors 2x2 Grid */}
+      <div
+        aria-label="Common review factors"
+        className="grid grid-cols-2 gap-2.5 mb-6"
+      >
+        {COMMON_FACTORS.map((item) => (
+          <div
+            key={item.factor}
+            className="border border-[#E5E5E5] bg-[#FFFFFF] px-3.5 py-2.5 rounded-none flex flex-col justify-center"
+          >
+            <span className="text-[13px] leading-[18px] text-[#4B4B4D]">
+              {item.factor}
+            </span>
+            <span className="mt-0.5 text-[14px] leading-[20px] font-semibold text-[#111111]">
+              {item.sentiment}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      {/* Top 2 Verified Runner Reviews (Generous padding, zero mid-sentence truncation) */}
+      <div className="flex flex-col gap-3 mb-6">
+        {topReviews.map((review) => (
+          <article
+            key={review.id}
+            className="border border-[#CACACB] rounded-none bg-[#FFFFFF] p-4"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <span
+                  className="inline-flex items-center gap-0.5 shrink-0"
+                  aria-label={`${review.rating} out of 5 stars`}
+                >
+                  {Array.from({ length: review.rating }).map((_, idx) => (
+                    <svg
+                      key={idx}
+                      width="13"
+                      height="13"
+                      viewBox="0 0 24 24"
+                      fill="#111111"
+                      aria-hidden="true"
+                    >
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                    </svg>
+                  ))}
+                </span>
+                <span className="text-[14px] leading-[20px] font-semibold text-[#111111] truncate">
+                  {review.author}
+                </span>
+              </div>
+
+              <span className="text-[13px] leading-[18px] text-[#4B4B4D] shrink-0 tabular-nums">
+                {review.sizeBought}
+              </span>
+            </div>
+
+            <p className="mt-1 text-[13px] leading-[18px] text-[#4B4B4D]">
+              {review.runnerType} · {review.fitRating}
+            </p>
+
+            <p className="mt-2.5 text-[14px] leading-[21px] text-[#111111]">
+              {review.comment}
+            </p>
+          </article>
+        ))}
+      </div>
+
+      {/* Read All Reviews CTA */}
+      <button
+        type="button"
+        onClick={onReadAllReviews}
+        className="h-[48px] w-full rounded-full bg-[#F5F5F5] border border-[#CACACB] text-[#111111] text-[15px] leading-[20px] font-medium flex items-center justify-center transition-opacity active:opacity-60"
+      >
+        Read All Reviews
+      </button>
+    </section>
+  );
+}
