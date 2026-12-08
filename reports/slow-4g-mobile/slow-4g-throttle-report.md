@@ -56,7 +56,7 @@ Settings: Headless Chrome `375 × 812` @ `3×` DPR, cache disabled, `Network.emu
 ## 3. Skeleton-to-Live Alignment & Accessibility Verification (`375 × 812` Browser Check)
 
 - **Skeleton (`/?skeleton=1`) vs. Live (`/`):** `[data-testid="size-grid"]` measured at identical `y = 660.10 px` (`height: 509.96 px`) across both views (`0 px` delta).
-- **Disabled While Loading:** All `31 / 31` buttons inside `PdpSkeleton` (`3` TopNav controls, `26` size tiles, `Favourite`, `Add to Bag`) have `disabled === true` and `aria-disabled="true"` under `role="status"` + `aria-busy="true"`.
+- **Disabled While Loading:** All `37 / 37` interactive buttons inside `PdpSkeleton` (`3` TopNav controls, `2` `US | EU` toggle buttons, `Size Guide`, `26` size tiles, `2` accordion headers, `Read All Reviews`, `Favourite`, `Add to Bag`) have `disabled === true` and `aria-disabled="true"` under `role="status"` + `aria-busy="true"`, while static section headings and chrome labels render immediately (`"Checking availability…"` shown in the `36px` status bar).
 - **Interactive Stock States:**
   - Clicking disabled sold-out size `M 3.5 / W 5` triggers zero selection and zero status change.
   - Clicking low-stock size `M 4 / W 5.5` selects it (`aria-checked="true"`) and updates the `36px` status bar to `"Only a few left: 4 remaining."`.

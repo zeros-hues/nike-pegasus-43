@@ -1,6 +1,5 @@
 import React from "react";
-
-const SKELETON_SIZE_COUNT = 26;
+import { COMMON_FACTORS, KEY_SPECS, PEGASUS_43_SKUS } from "@/data/pegasus43";
 
 export function PdpSkeleton() {
   return (
@@ -118,7 +117,7 @@ export function PdpSkeleton() {
           </div>
         </section>
 
-        {/* Section 2: Semantic Typographic Skeleton (Exact line-height boxes) */}
+        {/* Section 2: Semantic Typographic Skeleton for Dynamic Product Data */}
         <section
           aria-label="Loading product summary"
           className="w-full px-4 pt-4 pb-5 bg-[#FFFFFF]"
@@ -159,25 +158,70 @@ export function PdpSkeleton() {
           </div>
         </section>
 
-        {/* Section 3: Exact-Dimension Size Selector Skeleton (Disabled tiles) */}
+        {/* Section 3: Static Header Chrome + Dynamic Availability Skeleton Grid */}
         <section
-          aria-label="Loading size selector"
+          aria-labelledby="skeleton-size-heading"
           className="w-full px-4 pt-3 pb-6 bg-[#FFFFFF] border-t border-[#E5E5E5]"
         >
-          <div className="-mx-4 px-4 py-2 bg-[#FFFFFF] border-b border-[#E5E5E5]">
+          <div className="sticky top-[56px] z-20 -mx-4 px-4 py-2 bg-[#FFFFFF] border-b border-[#E5E5E5]">
             <div className="h-[44px] flex items-center justify-between gap-2">
+              <h2
+                id="skeleton-size-heading"
+                className="text-[15px] leading-[20px] font-semibold text-[#111111] whitespace-nowrap"
+              >
+                Select Size
+              </h2>
+
               <div
-                aria-hidden="true"
-                className="h-[16px] w-[82px] bg-[#E5E5E5] skeleton-pulse"
-              />
-              <div
-                aria-hidden="true"
-                className="h-[40px] w-[92px] rounded-full bg-[#F5F5F5] border border-[#E5E5E5]"
-              />
-              <div
-                aria-hidden="true"
-                className="h-[15px] w-[92px] bg-[#EFEFEF] skeleton-pulse"
-              />
+                role="group"
+                aria-label="Size unit system"
+                className="h-[40px] inline-flex items-center rounded-full border border-[#E5E5E5] bg-[#F5F5F5] p-[3px] shrink-0"
+              >
+                <button
+                  type="button"
+                  disabled
+                  aria-disabled="true"
+                  className="h-[32px] px-3 rounded-full text-[13px] font-medium leading-none flex items-center justify-center bg-[#CACACB] text-[#FFFFFF] cursor-wait"
+                >
+                  US
+                </button>
+                <button
+                  type="button"
+                  disabled
+                  aria-disabled="true"
+                  className="h-[32px] px-3 rounded-full text-[13px] font-medium leading-none flex items-center justify-center bg-transparent text-[#9E9EA0] cursor-wait"
+                >
+                  EU
+                </button>
+              </div>
+
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                className="min-h-[44px] inline-flex items-center gap-1.5 text-[14px] leading-[20px] font-medium text-[#707072] whitespace-nowrap cursor-wait"
+              >
+                <svg
+                  width="22"
+                  height="16"
+                  viewBox="0 0 26 18"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.65"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M6.5 4.5h13" />
+                  <path d="M9 2L6.5 4.5 9 7" />
+                  <path d="M17 2l2.5 2.5L17 7" />
+                  <path d="M2 10v4.5A1.5 1.5 0 0 0 3.5 16h19a1.5 1.5 0 0 0 1.5-1.5V10" />
+                  <path d="M7.5 16v-3" />
+                  <path d="M13 16v-2.25" />
+                  <path d="M18.5 16v-3" />
+                </svg>
+                <span>Size Guide</span>
+              </button>
             </div>
           </div>
 
@@ -185,53 +229,186 @@ export function PdpSkeleton() {
             data-testid="size-grid"
             className="pt-3.5 grid grid-cols-3 gap-2"
           >
-            {Array.from({ length: SKELETON_SIZE_COUNT }).map((_, index) => (
+            {PEGASUS_43_SKUS.map((item) => (
               <button
-                key={index}
+                key={item.sku}
                 type="button"
                 disabled
                 aria-disabled="true"
                 tabIndex={-1}
-                aria-label="Loading size"
-                className="h-[48px] w-full rounded-none border border-[#E5E5E5] bg-[#FFFFFF] flex items-center justify-center cursor-wait"
+                aria-label={`${item.size_label}, checking availability`}
+                className="h-[48px] w-full rounded-none border border-[#E5E5E5] bg-[#FFFFFF] text-[#9E9EA0] flex items-center justify-center px-1.5 text-[13px] font-medium leading-none tabular-nums whitespace-nowrap overflow-hidden cursor-wait"
               >
-                <span
-                  aria-hidden="true"
-                  className="h-[12px] w-[58px] bg-[#EFEFEF] skeleton-pulse"
-                />
+                <span>{item.size_label}</span>
               </button>
             ))}
           </div>
 
           {/* Reserved 36px Status Bar */}
-          <div className="mt-3 h-[36px] flex items-center" aria-hidden="true" />
+          <div className="mt-3 h-[36px] flex items-center">
+            <p className="text-[13px] leading-[18px] text-[#707072]">
+              Checking availability…
+            </p>
+          </div>
         </section>
 
-        {/* Section 4: Performance Specs Skeleton */}
+        {/* Section 4: Static Headings & Labels + Dynamic Spec Value Skeletons */}
         <section
-          aria-label="Loading performance details"
+          aria-labelledby="skeleton-tech-heading"
           className="w-full px-4 pt-7 pb-4 bg-[#FFFFFF] border-t border-[#E5E5E5]"
-          aria-hidden="true"
         >
-          <div className="h-[24px] flex items-center">
-            <div className="h-[16px] w-[148px] bg-[#E5E5E5] skeleton-pulse" />
-          </div>
-          <div className="mt-3 space-y-2">
+          <h2
+            id="skeleton-tech-heading"
+            className="text-[18px] leading-[24px] font-semibold text-[#111111] tracking-[-0.01em]"
+          >
+            Performance Details
+          </h2>
+
+          <div className="mt-3 space-y-2" aria-hidden="true">
             <div className="h-[14px] w-full bg-[#EFEFEF] skeleton-pulse" />
             <div className="h-[14px] w-[94%] bg-[#EFEFEF] skeleton-pulse" />
             <div className="h-[14px] w-[62%] bg-[#EFEFEF] skeleton-pulse" />
           </div>
+
           <div className="mt-5 grid grid-cols-2 gap-2.5">
-            {[0, 1, 2, 3].map((cell) => (
+            {KEY_SPECS.map((spec) => (
               <div
-                key={cell}
-                className="h-[64px] bg-[#F5F5F5] px-3.5 py-3 flex flex-col justify-center gap-1.5"
+                key={spec.label}
+                className="bg-[#F5F5F5] px-3.5 py-3 rounded-none flex flex-col justify-center"
               >
-                <span className="h-[12px] w-[64%] bg-[#E5E5E5] skeleton-pulse" />
-                <span className="h-[14px] w-[48%] bg-[#DFDFE1] skeleton-pulse" />
+                <span className="text-[13px] leading-[18px] font-normal text-[#4B4B4D]">
+                  {spec.label}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="mt-1.5 h-[14px] w-[58%] bg-[#DFDFE1] skeleton-pulse"
+                />
               </div>
             ))}
           </div>
+
+          <div className="mt-4 py-1" aria-hidden="true">
+            <div className="h-[13px] w-[68%] bg-[#EFEFEF] skeleton-pulse" />
+          </div>
+
+          <div className="mt-4 border-t border-[#CACACB]">
+            {["Materials & Care", "Shipping & Free Returns"].map((title) => (
+              <div key={title} className="border-b border-[#CACACB]">
+                <button
+                  type="button"
+                  disabled
+                  aria-disabled="true"
+                  className="min-h-[56px] w-full flex items-center justify-between text-left text-[16px] leading-[22px] font-medium text-[#707072] cursor-wait"
+                >
+                  <span>{title}</span>
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </button>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Section 5: Static Chrome + Async Reviews Skeleton */}
+        <section
+          aria-labelledby="skeleton-reviews-heading"
+          className="w-full px-4 pt-7 pb-8 bg-[#FFFFFF] border-t border-[#E5E5E5]"
+        >
+          <div className="flex items-center justify-between mb-5">
+            <h2
+              id="skeleton-reviews-heading"
+              className="text-[20px] leading-[26px] font-semibold text-[#111111] tracking-[-0.01em]"
+            >
+              Reviews
+            </h2>
+            <div className="flex items-center gap-1.5" aria-hidden="true">
+              {[0, 1, 2, 3, 4].map((pip) => (
+                <span
+                  key={pip}
+                  className="w-[12px] h-[12px] bg-[#E5E5E5] skeleton-pulse"
+                />
+              ))}
+              <span className="h-[14px] w-[26px] bg-[#DFDFE1] skeleton-pulse" />
+            </div>
+          </div>
+
+          <div className="bg-[#F5F5F5] p-4 rounded-none mb-5">
+            <div className="flex items-center justify-between mb-3.5">
+              <span className="text-[13px] leading-[18px] font-medium text-[#4B4B4D]">
+                Fit Consensus
+              </span>
+              <span
+                aria-hidden="true"
+                className="h-[14px] w-[76px] bg-[#DFDFE1] skeleton-pulse"
+              />
+            </div>
+            <div
+              aria-hidden="true"
+              className="relative h-[6px] w-full bg-[#CACACB] flex items-center"
+            >
+              <span className="absolute left-0 w-[2px] h-[10px] bg-[#9E9EA0]" />
+              <span className="absolute right-0 w-[2px] h-[10px] bg-[#9E9EA0]" />
+            </div>
+            <div className="mt-3 flex items-center justify-between text-[13px] leading-[18px] text-[#707072]">
+              <span>Runs Small</span>
+              <span>True to Size</span>
+              <span>Runs Large</span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2.5 mb-6">
+            {COMMON_FACTORS.map((item) => (
+              <div
+                key={item.factor}
+                className="border border-[#E5E5E5] bg-[#FFFFFF] px-3.5 py-2.5 rounded-none flex flex-col justify-center"
+              >
+                <span className="text-[13px] leading-[18px] text-[#4B4B4D]">
+                  {item.factor}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="mt-1.5 h-[14px] w-[54%] bg-[#DFDFE1] skeleton-pulse"
+                />
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-col gap-3 mb-6" aria-hidden="true">
+            {[0, 1].map((card) => (
+              <div
+                key={card}
+                className="border border-[#E5E5E5] rounded-none bg-[#FFFFFF] p-4 space-y-2.5"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="h-[14px] w-[110px] bg-[#E5E5E5] skeleton-pulse" />
+                  <div className="h-[13px] w-[72px] bg-[#EFEFEF] skeleton-pulse" />
+                </div>
+                <div className="h-[13px] w-[60%] bg-[#EFEFEF] skeleton-pulse" />
+                <div className="h-[14px] w-full bg-[#EFEFEF] skeleton-pulse" />
+                <div className="h-[14px] w-[78%] bg-[#EFEFEF] skeleton-pulse" />
+              </div>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            disabled
+            aria-disabled="true"
+            className="h-[48px] w-full rounded-full bg-[#F5F5F5] border border-[#E5E5E5] text-[#707072] text-[15px] leading-[20px] font-medium flex items-center justify-center cursor-wait"
+          >
+            Read All Reviews
+          </button>
         </section>
       </main>
 
