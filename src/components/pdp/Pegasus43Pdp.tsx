@@ -2,14 +2,15 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import {
-  HERO_SLIDES,
-  PEGASUS_43_SKUS,
+  COLORWAY_VARIANTS,
   PRODUCT_META,
+  type ColorwayVariant,
   type ShoeSizeSku,
 } from "@/data/pegasus43";
 import { TopNav } from "./TopNav";
 import { HeroCarousel } from "./HeroCarousel";
 import { ProductHeader } from "./ProductHeader";
+import { ColorVariantSelector } from "./ColorVariantSelector";
 import {
   SizeSelector,
   formatSkuLabel,
@@ -24,6 +25,9 @@ import { PdpSkeleton } from "./PdpSkeleton";
 export function Pegasus43Pdp() {
   const [isReady, setIsReady] = useState(false);
   const [showSkeletonPreview, setShowSkeletonPreview] = useState(false);
+  const [activeVariantId, setActiveVariantId] = useState<string>(
+    COLORWAY_VARIANTS[0].id
+  );
   const [sizeUnit, setSizeUnit] = useState<SizeUnit>("US");
   const [selectedSku, setSelectedSku] = useState<ShoeSizeSku | null>(null);
   const [validationError, setValidationError] = useState(false);
@@ -53,12 +57,34 @@ export function Pegasus43Pdp() {
     return <PdpSkeleton />;
   }
 
+  const activeVariant =
+    COLORWAY_VARIANTS.find((v) => v.id === activeVariantId) ??
+    COLORWAY_VARIANTS[0];
+
   const bagCount = bagItems.reduce((sum, item) => sum + item.quantity, 0);
 
   const scrollToElement = (id: string) => {
     const target = document.getElementById(id);
     if (target) {
       target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  const handleSelectVariant = (variant: ColorwayVariant) => {
+    if (!variant.inStock) return;
+    setActiveVariantId(variant.id);
+    setValidationError(false);
+    setAddedFeedback(false);
+
+    if (selectedSku) {
+      const matchingSku = variant.skus.find(
+        (s) => s.display_order === selectedSku.display_order
+      );
+      if (matchingSku && matchingSku.stock_status !== "sold_out") {
+        setSelectedSku(matchingSku);
+      } else {
+        setSelectedSku(null);
+      }
     }
   };
 
@@ -132,23 +158,34 @@ export function Pegasus43Pdp() {
 
       <main className="pb-[84px]">
         {/* Section 1: Hero Photo Carousel (375x375px, 1:1) */}
-        <HeroCarousel slides={HERO_SLIDES} />
+        <HeroCarousel
+          slides={activeVariant.heroSlides}
+          variantKey={activeVariant.id}
+        />
 
         {/* Section 2: Product Header & Price */}
         <ProductHeader
           name={PRODUCT_META.name}
           category={PRODUCT_META.category}
-          colorway={PRODUCT_META.colorway}
-          priceFormatted={PRODUCT_META.priceFormatted}
+          colorway={activeVariant.colorwayName}
+          priceFormatted={activeVariant.priceFormatted}
           ratingAverage={PRODUCT_META.ratingAverage}
           reviewCount={PRODUCT_META.reviewCount}
           disabled={!isReady}
           onRatingClick={() => scrollToElement("reviews-section")}
         />
 
+        {/* Colorway Variant Selector (single & multi-color ready) */}
+        <ColorVariantSelector
+          variants={COLORWAY_VARIANTS}
+          activeVariant={activeVariant}
+          disabled={!isReady}
+          onSelectVariant={handleSelectVariant}
+        />
+
         {/* Section 3: Size Selector Module */}
         <SizeSelector
-          skus={PEGASUS_43_SKUS}
+          skus={activeVariant.skus}
           sizeUnit={sizeUnit}
           selectedSku={selectedSku}
           validationError={validationError}
@@ -159,7 +196,11 @@ export function Pegasus43Pdp() {
         />
 
         {/* Section 4: Tech Copy & Performance Details */}
-        <TechSpecs disabled={!isReady} />
+        <TechSpecs
+          styleCode={activeVariant.styleCode}
+          colorway={activeVariant.colorwayName}
+          disabled={!isReady}
+        />
 
         {/* Section 5: Customer Reviews & Fit Scale */}
         <ReviewsSection

@@ -99,15 +99,15 @@ export function PdpSkeleton() {
       </header>
 
       <main className="pb-[84px]">
-        {/* Section 1: Exact 1:1 Studio Hero Skeleton (No icons, flat #F5F5F5 + 4px track) */}
+        {/* Section 1: Exact 1:1 Studio Hero Skeleton (No icons, flat #F6F6F6 + 4px track) */}
         <section
           aria-label="Loading product gallery"
-          className="relative w-full aspect-square bg-[#F5F5F5] overflow-hidden"
+          className="relative w-full aspect-square bg-[#F6F6F6] overflow-hidden"
         >
           <div
             data-testid="main-photo"
             aria-hidden="true"
-            className="w-full h-full bg-[#F5F5F5]"
+            className="w-full h-full bg-[#F6F6F6]"
           />
           <div
             aria-hidden="true"
@@ -155,6 +155,43 @@ export function PdpSkeleton() {
               ))}
             </div>
             <div className="h-[13px] w-[62px] bg-[#EFEFEF] skeleton-pulse" />
+          </div>
+        </section>
+
+        {/* Colorway Variant Selector Skeleton (exact locked heights matching live 32px circle row) */}
+        <section
+          aria-labelledby="skeleton-colorway-heading"
+          className="w-full px-4 py-5 bg-[#FFFFFF] border-t border-[#E5E5E5]"
+        >
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <h2
+              id="skeleton-colorway-heading"
+              className="text-[15px] leading-[20px] font-semibold text-[#111111] shrink-0"
+            >
+              Colorway
+            </h2>
+            <div
+              className="h-[20px] flex items-center justify-end"
+              aria-hidden="true"
+            >
+              <div className="h-[13px] w-[108px] bg-[#EFEFEF] skeleton-pulse" />
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3 flex-wrap">
+            <button
+              type="button"
+              disabled
+              aria-disabled="true"
+              tabIndex={-1}
+              aria-label="Loading colorway"
+              className="w-[32px] h-[32px] rounded-full p-[2px] flex items-center justify-center shrink-0 border-[1.5px] border-[#CACACB] cursor-wait"
+            >
+              <div
+                aria-hidden="true"
+                className="w-full h-full rounded-full bg-[#EFEFEF] skeleton-pulse"
+              />
+            </button>
           </div>
         </section>
 

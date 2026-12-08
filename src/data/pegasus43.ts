@@ -26,6 +26,17 @@ export interface HeroSlide {
   alt: string;
 }
 
+export interface ColorwayVariant {
+  id: string;
+  styleCode: string;
+  colorwayName: string;
+  colorStops: string[];
+  heroSlides: HeroSlide[];
+  priceFormatted: string;
+  inStock: boolean;
+  skus: ShoeSizeSku[];
+}
+
 export interface ProductSpecItem {
   label: string;
   value: string;
@@ -66,26 +77,26 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: "lateral",
     label: "Lateral Profile",
-    src: "/images/pegasus-43/01-lateral.jpg",
-    alt: "Nike Pegasus 43 Black/White-Volt lateral side view",
+    src: "/images/pegasus-43/black-white-volt-lateral.jpg",
+    alt: "Nike Pegasus 43 Black/White-Volt lateral side view with Nike Swoosh",
   },
   {
     id: "medial",
     label: "Medial Profile",
-    src: "/images/pegasus-43/02-medial.jpg",
-    alt: "Nike Pegasus 43 Black/White-Volt medial arch view",
+    src: "/images/pegasus-43/black-white-volt-medial.jpg",
+    alt: "Nike Pegasus 43 Black/White-Volt medial arch view with Nike Swoosh",
   },
   {
     id: "top-down",
     label: "Top-Down View",
-    src: "/images/pegasus-43/03-top-down.jpg",
+    src: "/images/pegasus-43/black-white-volt-top-down.jpg",
     alt: "Nike Pegasus 43 Black/White-Volt top-down pair view",
   },
   {
     id: "heel",
     label: "Heel Detail",
-    src: "/images/pegasus-43/04-heel.jpg",
-    alt: "Nike Pegasus 43 Black/White-Volt rear heel angle",
+    src: "/images/pegasus-43/black-white-volt-heel.jpg",
+    alt: "Nike Pegasus 43 Black/White-Volt rear heel angle with Nike Swoosh",
   },
   {
     id: "outsole",
@@ -94,6 +105,47 @@ export const HERO_SLIDES: HeroSlide[] = [
     alt: "Nike Pegasus 43 Black/White-Volt rubber outsole tread",
   },
 ];
+
+const COLORWAY_PALETTE_MAP: Record<string, string[]> = {
+  "Black/White-Volt": ["#111111", "#FFFFFF", "#CEFF00"],
+};
+
+const STYLE_SLIDES_MAP: Record<string, HeroSlide[]> = {
+  "HV7521-001": HERO_SLIDES,
+};
+
+function buildColorwayVariantsFromStock(
+  skus: ShoeSizeSku[]
+): ColorwayVariant[] {
+  const groups = new Map<string, ShoeSizeSku[]>();
+  for (const sku of skus) {
+    const existing = groups.get(sku.style_code);
+    if (existing) {
+      existing.push(sku);
+    } else {
+      groups.set(sku.style_code, [sku]);
+    }
+  }
+
+  return Array.from(groups.entries()).map(([styleCode, groupSkus]) => {
+    const first = groupSkus[0];
+    return {
+      id: styleCode,
+      styleCode,
+      colorwayName: first.colorway,
+      colorStops: COLORWAY_PALETTE_MAP[first.colorway] ?? ["#111111"],
+      heroSlides: STYLE_SLIDES_MAP[styleCode] ?? HERO_SLIDES,
+      priceFormatted: `$${first.price.toFixed(2)}`,
+      inStock: groupSkus.some(
+        (item) => item.in_stock && item.stock_status !== "sold_out"
+      ),
+      skus: groupSkus,
+    };
+  });
+}
+
+export const COLORWAY_VARIANTS: ColorwayVariant[] =
+  buildColorwayVariantsFromStock(PEGASUS_43_SKUS);
 
 export const TECH_OVERVIEW =
   "Springy ReactX foam pairs with dual Air Zoom units in the forefoot and heel for an energized stride across daily road miles. Breathable engineered mesh trims weight while locking down your midfoot.";

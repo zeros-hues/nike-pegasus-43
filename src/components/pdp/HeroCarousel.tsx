@@ -1,14 +1,15 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import type { HeroSlide } from "@/data/pegasus43";
 
 interface HeroCarouselProps {
   slides: HeroSlide[];
+  variantKey: string;
 }
 
-export function HeroCarousel({ slides }: HeroCarouselProps) {
+export function HeroCarousel({ slides, variantKey }: HeroCarouselProps) {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const dragStateRef = useRef<{
     isDown: boolean;
@@ -16,6 +17,14 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
     startScrollLeft: number;
   }>({ isDown: false, startX: 0, startScrollLeft: 0 });
   const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reset gallery scroll position when switching colorway variant
+    setActiveIndex(0);
+    if (scrollerRef.current) {
+      scrollerRef.current.scrollLeft = 0;
+    }
+  }, [variantKey]);
 
   const handleScroll = () => {
     const el = scrollerRef.current;
@@ -71,12 +80,12 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
     }
   };
 
-  const progressWidthPercent = 100 / slides.length;
+  const progressWidthPercent = 100 / Math.max(1, slides.length);
 
   return (
     <section
       aria-label="Product gallery"
-      className="relative w-full aspect-square bg-[#F5F5F5] overflow-hidden"
+      className="relative w-full aspect-square bg-[#F6F6F6] overflow-hidden"
     >
       <div
         ref={scrollerRef}
@@ -95,7 +104,7 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
         {slides.map((slide, index) => (
           <div
             key={slide.id}
-            className="relative w-full h-full shrink-0 snap-center bg-[#F5F5F5]"
+            className="relative w-full h-full shrink-0 snap-center bg-[#F6F6F6]"
           >
             <Image
               src={slide.src}

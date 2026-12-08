@@ -9,10 +9,16 @@ import {
 } from "@/data/pegasus43";
 
 interface TechSpecsProps {
+  styleCode?: string;
+  colorway?: string;
   disabled?: boolean;
 }
 
-export function TechSpecs({ disabled = false }: TechSpecsProps) {
+export function TechSpecs({
+  styleCode = PRODUCT_META.styleCode,
+  colorway = PRODUCT_META.colorway,
+  disabled = false,
+}: TechSpecsProps) {
   const [openIds, setOpenIds] = useState<Record<string, boolean>>({});
 
   const toggleAccordion = (id: string) => {
@@ -55,8 +61,7 @@ export function TechSpecs({ disabled = false }: TechSpecsProps) {
 
       {/* Metadata Row */}
       <div className="mt-4 py-1 text-[13px] leading-[18px] text-[#4B4B4D]">
-        Style: {PRODUCT_META.styleCode} · {PRODUCT_META.colorway} · Launch:{" "}
-        {PRODUCT_META.launchDate}
+        Style: {styleCode} · {colorway} · Launch: {PRODUCT_META.launchDate}
       </div>
 
       {/* Expandable Accordions */}
