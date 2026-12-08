@@ -4,65 +4,34 @@ import React from "react";
 import type { ShoeSizeSku } from "@/data/pegasus43";
 
 export type SizeUnit = "US" | "EU";
-export type SizeGender = "men" | "women";
 
 interface SizeSelectorProps {
   skus: ShoeSizeSku[];
   sizeUnit: SizeUnit;
-  sizeGender: SizeGender;
-  hideGenderToggle: boolean;
   selectedSku: ShoeSizeSku | null;
   validationError: boolean;
-  notifiedSkus: Record<string, boolean>;
+  disabled?: boolean;
   onChangeUnit: (unit: SizeUnit) => void;
-  onChangeGender: (gender: SizeGender) => void;
   onSelectSku: (sku: ShoeSizeSku) => void;
   onOpenSizeGuide: () => void;
 }
 
-export function formatTileSize(
-  sku: ShoeSizeSku,
-  unit: SizeUnit,
-  gender: SizeGender
-): string {
-  if (unit === "EU") {
-    return `${sku.size_eu}`;
-  }
-  return gender === "women"
-    ? `${sku.size_us_women}`
-    : `${sku.size_us_men}`;
-}
-
-export function formatSkuLabel(
-  sku: ShoeSizeSku,
-  unit: SizeUnit,
-  gender: SizeGender
-): string {
-  if (unit === "EU") {
-    return `EU ${sku.size_eu}`;
-  }
-  return gender === "women"
-    ? `Women's US ${sku.size_us_women}`
-    : `Men's US ${sku.size_us_men}`;
+export function formatSkuLabel(sku: ShoeSizeSku, unit: SizeUnit): string {
+  return unit === "EU" ? `EU ${sku.size_eu}` : sku.size_label;
 }
 
 export function SizeSelector({
   skus,
   sizeUnit,
-  sizeGender,
-  hideGenderToggle,
   selectedSku,
   validationError,
-  notifiedSkus,
+  disabled = false,
   onChangeUnit,
-  onChangeGender,
   onSelectSku,
   onOpenSizeGuide,
 }: SizeSelectorProps) {
-  const isNotified = selectedSku ? Boolean(notifiedSkus[selectedSku.sku]) : false;
-
   const selectedDisplayLabel = selectedSku
-    ? formatSkuLabel(selectedSku, sizeUnit, sizeGender)
+    ? formatSkuLabel(selectedSku, sizeUnit)
     : "";
 
   const renderStatusMessage = () => {
@@ -75,41 +44,20 @@ export function SizeSelector({
     }
 
     if (!selectedSku) {
-      return (
-        <p className="text-[13px] leading-[18px] text-[#4B4B4D]">
-          {sizeUnit === "EU"
-            ? "Showing EU sizing"
-            : `Showing ${sizeGender === "women" ? "Women's" : "Men's"} US sizing`}
-        </p>
-      );
+      return null;
     }
 
     if (selectedSku.stock_status === "low_stock") {
       return (
         <p className="text-[13px] leading-[18px] font-medium text-[#B45309]">
-          Just a few left: only {selectedSku.stock_quantity} remaining.
-        </p>
-      );
-    }
-
-    if (selectedSku.stock_status === "sold_out") {
-      if (isNotified) {
-        return (
-          <p className="text-[13px] leading-[18px] font-medium text-[#007D48]">
-            Restock alert set for {selectedDisplayLabel}.
-          </p>
-        );
-      }
-      return (
-        <p className="text-[13px] leading-[18px] font-normal text-[#4B4B4D]">
-          {selectedDisplayLabel} is sold out. Tap below to get restock alerts.
+          Only a few left: {selectedSku.stock_quantity} remaining.
         </p>
       );
     }
 
     return (
       <p className="text-[13px] leading-[18px] font-medium text-[#007D48]">
-        {selectedDisplayLabel} selected · In stock
+        Size {selectedDisplayLabel} selected · In stock
       </p>
     );
   };
@@ -117,34 +65,67 @@ export function SizeSelector({
   return (
     <section
       id="size-selector"
-      aria-label="Size selector"
+      aria-labelledby="size-selector-heading"
       className="w-full px-4 pt-3 pb-6 bg-[#FFFFFF] border-t border-[#E5E5E5]"
     >
       {/* Wrapper scopes sticky header strictly to the scrollable size grid */}
       <div className="relative">
-        {/* Sticky Header + Toggles (pinned below 56px TopNav until all sizes scroll past) */}
-        <div className="sticky top-[56px] z-20 -mx-4 px-4 pt-2 pb-3 bg-[#FFFFFF] border-b border-[#E5E5E5]">
+        {/* Single-Row Sticky Header: Select Size — US|EU Toggle — Size Guide */}
+        <div className="sticky top-[56px] z-20 -mx-4 px-4 py-2 bg-[#FFFFFF] border-b border-[#E5E5E5]">
           <div
-            className={`h-[44px] flex items-center justify-between transition-colors ${
+            className={`h-[44px] flex items-center justify-between gap-2 transition-colors ${
               validationError && !selectedSku
-                ? "border-b-2 border-[#111111] pb-1"
+                ? "border-b-2 border-[#111111]"
                 : ""
             }`}
           >
-            <span className="text-[16px] leading-[22px] font-semibold text-[#111111]">
+            <h2
+              id="size-selector-heading"
+              className="text-[15px] leading-[20px] font-semibold text-[#111111] whitespace-nowrap"
+            >
               {validationError && !selectedSku
                 ? "Please select a size"
                 : "Select Size"}
-            </span>
+            </h2>
+
+            {/* US | EU Segmented Toggle */}
+            <div
+              role="group"
+              aria-label="Size unit system"
+              className="h-[40px] inline-flex items-center rounded-full border border-[#CACACB] bg-[#F5F5F5] p-[3px] shrink-0"
+            >
+              {(["US", "EU"] as const).map((unit) => {
+                const active = sizeUnit === unit;
+                return (
+                  <button
+                    key={unit}
+                    type="button"
+                    disabled={disabled}
+                    aria-disabled={disabled}
+                    onClick={() => onChangeUnit(unit)}
+                    aria-pressed={active}
+                    className={`h-[32px] px-3 rounded-full text-[13px] font-medium leading-none flex items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] disabled:cursor-wait ${
+                      active
+                        ? "bg-[#111111] text-[#FFFFFF]"
+                        : "bg-transparent text-[#111111]"
+                    }`}
+                  >
+                    {unit}
+                  </button>
+                );
+              })}
+            </div>
 
             <button
               type="button"
+              disabled={disabled}
+              aria-disabled={disabled}
               onClick={onOpenSizeGuide}
-              className="min-h-[44px] inline-flex items-center gap-2 text-[14px] leading-[20px] font-medium text-[#111111] active:opacity-60"
+              className="min-h-[44px] inline-flex items-center gap-1.5 text-[14px] leading-[20px] font-medium text-[#111111] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] active:opacity-60 disabled:cursor-wait"
             >
               <svg
-                width="24"
-                height="17"
+                width="22"
+                height="16"
                 viewBox="0 0 26 18"
                 fill="none"
                 stroke="currentColor"
@@ -164,91 +145,27 @@ export function SizeSelector({
               <span>Size Guide</span>
             </button>
           </div>
-
-          {/* Toggles Row below Select Size: Men|Women + US|EU */}
-          <div
-            className={`mt-2 flex items-center gap-3 ${
-              hideGenderToggle ? "justify-end" : "justify-between"
-            }`}
-          >
-            {!hideGenderToggle && (
-              <div
-                role="group"
-                aria-label="Sizing fit preference"
-                className="h-[44px] inline-flex items-center rounded-full border border-[#CACACB] bg-[#F5F5F5] p-[3px]"
-              >
-                {(
-                  [
-                    { id: "men", label: "Men" },
-                    { id: "women", label: "Women" },
-                  ] as const
-                ).map((option) => {
-                  const active = sizeGender === option.id;
-                  return (
-                    <button
-                      key={option.id}
-                      type="button"
-                      onClick={() => onChangeGender(option.id)}
-                      aria-pressed={active}
-                      className={`h-[36px] px-4 rounded-full text-[13px] font-medium leading-none flex items-center justify-center transition-colors ${
-                        active
-                          ? "bg-[#111111] text-[#FFFFFF]"
-                          : "bg-transparent text-[#111111]"
-                      }`}
-                    >
-                      {option.label}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-
-            <div
-              role="group"
-              aria-label="Size unit system"
-              className="h-[44px] inline-flex items-center rounded-full border border-[#CACACB] bg-[#F5F5F5] p-[3px]"
-            >
-              {(["US", "EU"] as const).map((unit) => {
-                const active = sizeUnit === unit;
-                return (
-                  <button
-                    key={unit}
-                    type="button"
-                    onClick={() => onChangeUnit(unit)}
-                    aria-pressed={active}
-                    className={`h-[36px] px-4 rounded-full text-[13px] font-medium leading-none flex items-center justify-center transition-colors ${
-                      active
-                        ? "bg-[#111111] text-[#FFFFFF]"
-                        : "bg-transparent text-[#111111]"
-                    }`}
-                  >
-                    {unit}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
         </div>
 
-        {/* 4-Column Numeric Size Grid */}
+        {/* 3-Column Dual-Gender Size Grid (M 3.5 / W 5 ... M 16 / W 17.5) */}
         <div
+          data-testid="size-grid"
           role="radiogroup"
-          aria-label="Available sizes"
-          className="pt-3 grid grid-cols-4 gap-2"
+          aria-labelledby="size-selector-heading"
+          className="pt-3.5 grid grid-cols-3 gap-2"
         >
           {skus.map((item) => {
             const isSelected = selectedSku?.sku === item.sku;
             const isSoldOut = item.stock_status === "sold_out";
             const isLowStock = item.stock_status === "low_stock";
-            const tileLabel = formatTileSize(item, sizeUnit, sizeGender);
-            const fullLabel = formatSkuLabel(item, sizeUnit, sizeGender);
+            const isDisabled = isSoldOut || disabled;
+            const label = formatSkuLabel(item, sizeUnit);
 
             let tileClasses =
               "bg-[#FFFFFF] border border-[#CACACB] text-[#111111] hover:border-[#111111]";
             if (isSoldOut) {
-              tileClasses = isSelected
-                ? "bg-[#F5F5F5] border-2 border-[#111111] text-[#707072]"
-                : "bg-[#F5F5F5] border border-[#E5E5E5] text-[#707072]";
+              tileClasses =
+                "bg-[#F5F5F5] border border-[#E5E5E5] text-[#707072] cursor-not-allowed";
             } else if (isSelected) {
               tileClasses =
                 "bg-[#111111] border border-[#111111] text-[#FFFFFF] font-semibold";
@@ -259,20 +176,30 @@ export function SizeSelector({
                 key={item.sku}
                 type="button"
                 role="radio"
+                data-testid={
+                  isSoldOut ? "size-button-sold-out" : "size-button"
+                }
+                disabled={isDisabled}
+                aria-disabled={isDisabled}
                 aria-checked={isSelected}
-                aria-label={`${fullLabel}${
+                aria-label={`${label}${
                   isSoldOut
                     ? ", sold out"
                     : isLowStock
-                    ? `, low stock, ${item.stock_quantity} remaining`
+                    ? `, only a few left, ${item.stock_quantity} remaining`
                     : ", in stock"
                 }`}
-                onClick={() => onSelectSku(item)}
-                className={`relative h-[48px] w-full rounded-none flex items-center justify-center px-1 text-[14px] font-medium leading-none tabular-nums whitespace-nowrap overflow-hidden transition-colors active:opacity-70 ${tileClasses}`}
+                onClick={() => {
+                  if (!isDisabled) {
+                    onSelectSku(item);
+                  }
+                }}
+                className={`relative h-[48px] w-full rounded-none flex items-center justify-center px-1.5 text-[13px] font-medium leading-none tabular-nums whitespace-nowrap overflow-hidden transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] active:opacity-70 disabled:active:opacity-100 ${tileClasses}`}
               >
                 {isLowStock && (
                   <span
                     aria-hidden="true"
+                    title={`Only a few left: ${item.stock_quantity} remaining`}
                     className={`absolute top-1.5 right-1.5 w-[6px] h-[6px] rounded-full ${
                       isSelected ? "bg-[#F59E0B]" : "bg-[#B45309]"
                     }`}
@@ -296,7 +223,7 @@ export function SizeSelector({
                   </svg>
                 )}
 
-                <span className="relative z-10">{tileLabel}</span>
+                <span className="relative z-10">{label}</span>
               </button>
             );
           })}

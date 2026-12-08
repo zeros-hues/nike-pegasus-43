@@ -4,6 +4,7 @@ import React from "react";
 
 interface TopNavProps {
   bagCount: number;
+  disabled?: boolean;
   onBackClick: () => void;
   onSearchClick: () => void;
   onBagClick: () => void;
@@ -11,6 +12,7 @@ interface TopNavProps {
 
 export function TopNav({
   bagCount,
+  disabled = false,
   onBackClick,
   onSearchClick,
   onBagClick,
@@ -23,9 +25,11 @@ export function TopNav({
       {/* Left: Back button */}
       <button
         type="button"
+        disabled={disabled}
+        aria-disabled={disabled}
         onClick={onBackClick}
         aria-label="Back to Running Shoes"
-        className="w-12 h-12 flex items-center justify-center rounded-full text-[#111111] transition-opacity active:opacity-50"
+        className="w-12 h-12 flex items-center justify-center rounded-full text-[#111111] transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] active:opacity-50 disabled:opacity-50 disabled:cursor-wait"
       >
         <svg
           width="22"
@@ -46,7 +50,7 @@ export function TopNav({
       <a
         href="#top"
         aria-label="Nike Home"
-        className="absolute left-1/2 -translate-x-1/2 h-12 px-3 flex items-center justify-center text-[#111111]"
+        className="absolute left-1/2 -translate-x-1/2 h-12 px-3 flex items-center justify-center text-[#111111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]"
       >
         <svg
           width="56"
@@ -63,9 +67,11 @@ export function TopNav({
       <div className="flex items-center">
         <button
           type="button"
+          disabled={disabled}
+          aria-disabled={disabled}
           onClick={onSearchClick}
           aria-label="Search product details"
-          className="w-12 h-12 flex items-center justify-center rounded-full text-[#111111] transition-opacity active:opacity-50"
+          className="w-12 h-12 flex items-center justify-center rounded-full text-[#111111] transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] active:opacity-50 disabled:opacity-50 disabled:cursor-wait"
         >
           <svg
             width="21"
@@ -85,9 +91,11 @@ export function TopNav({
 
         <button
           type="button"
+          disabled={disabled}
+          aria-disabled={disabled}
           onClick={onBagClick}
           aria-label={`Shopping bag, ${bagCount} ${bagCount === 1 ? "item" : "items"}`}
-          className="relative w-12 h-12 flex items-center justify-center rounded-full text-[#111111] transition-opacity active:opacity-50"
+          className="relative w-12 h-12 flex items-center justify-center rounded-full text-[#111111] transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] active:opacity-50 disabled:opacity-50 disabled:cursor-wait"
         >
           <svg
             width="21"

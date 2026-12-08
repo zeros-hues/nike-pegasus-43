@@ -8,25 +8,36 @@ import {
 } from "@/data/pegasus43";
 
 interface ReviewsSectionProps {
+  disabled?: boolean;
   onReadAllReviews: () => void;
 }
 
-export function ReviewsSection({ onReadAllReviews }: ReviewsSectionProps) {
+export function ReviewsSection({
+  disabled = false,
+  onReadAllReviews,
+}: ReviewsSectionProps) {
   const topReviews = VERIFIED_REVIEWS.slice(0, 2);
 
   return (
     <section
       id="reviews-section"
-      aria-label="Customer reviews and fit scale"
+      aria-labelledby="reviews-heading"
       className="w-full px-4 pt-7 pb-8 bg-[#FFFFFF] border-t border-[#E5E5E5]"
     >
       {/* Header Row */}
       <div className="flex items-center justify-between mb-5">
-        <h2 className="text-[20px] leading-[26px] font-semibold text-[#111111] tracking-[-0.01em] tabular-nums">
+        <h2
+          id="reviews-heading"
+          className="text-[20px] leading-[26px] font-semibold text-[#111111] tracking-[-0.01em] tabular-nums"
+        >
           Reviews ({PRODUCT_META.reviewCount})
         </h2>
 
-        <div className="flex items-center gap-1.5">
+        <div
+          role="img"
+          className="flex items-center gap-1.5"
+          aria-label={`Average rating ${PRODUCT_META.ratingAverage.toFixed(1)} out of 5`}
+        >
           <span className="inline-flex items-center gap-0.5" aria-hidden="true">
             {[0, 1, 2, 3, 4].map((starIdx) => (
               <svg
@@ -48,7 +59,8 @@ export function ReviewsSection({ onReadAllReviews }: ReviewsSectionProps) {
 
       {/* Fit Scale Card */}
       <div
-        aria-label="Fit scale: True to Size"
+        role="img"
+        aria-label="Fit consensus: True to Size on a scale from Runs Small to Runs Large"
         className="bg-[#F5F5F5] p-4 rounded-none mb-5"
       >
         <div className="flex items-center justify-between mb-3.5">
@@ -60,13 +72,19 @@ export function ReviewsSection({ onReadAllReviews }: ReviewsSectionProps) {
           </span>
         </div>
 
-        <div className="relative h-[6px] w-full bg-[#CACACB] flex items-center">
+        <div
+          aria-hidden="true"
+          className="relative h-[6px] w-full bg-[#CACACB] flex items-center"
+        >
           <span className="absolute left-0 w-[2px] h-[10px] bg-[#9E9EA0]" />
           <span className="absolute left-1/2 -translate-x-1/2 w-[12px] h-[12px] rounded-full bg-[#111111] ring-2 ring-[#F5F5F5]" />
           <span className="absolute right-0 w-[2px] h-[10px] bg-[#9E9EA0]" />
         </div>
 
-        <div className="mt-3 flex items-center justify-between text-[13px] leading-[18px] text-[#4B4B4D]">
+        <div
+          aria-hidden="true"
+          className="mt-3 flex items-center justify-between text-[13px] leading-[18px] text-[#4B4B4D]"
+        >
           <span>Runs Small</span>
           <span className="font-semibold text-[#111111]">True to Size</span>
           <span>Runs Large</span>
@@ -93,7 +111,7 @@ export function ReviewsSection({ onReadAllReviews }: ReviewsSectionProps) {
         ))}
       </div>
 
-      {/* Top 2 Verified Runner Reviews (Generous padding, zero mid-sentence truncation) */}
+      {/* Top 2 Verified Runner Reviews */}
       <div className="flex flex-col gap-3 mb-6">
         {topReviews.map((review) => (
           <article
@@ -103,6 +121,7 @@ export function ReviewsSection({ onReadAllReviews }: ReviewsSectionProps) {
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
                 <span
+                  role="img"
                   className="inline-flex items-center gap-0.5 shrink-0"
                   aria-label={`${review.rating} out of 5 stars`}
                 >
@@ -143,8 +162,10 @@ export function ReviewsSection({ onReadAllReviews }: ReviewsSectionProps) {
       {/* Read All Reviews CTA */}
       <button
         type="button"
+        disabled={disabled}
+        aria-disabled={disabled}
         onClick={onReadAllReviews}
-        className="h-[48px] w-full rounded-full bg-[#F5F5F5] border border-[#CACACB] text-[#111111] text-[15px] leading-[20px] font-medium flex items-center justify-center transition-opacity active:opacity-60"
+        className="h-[48px] w-full rounded-full bg-[#F5F5F5] border border-[#CACACB] text-[#111111] text-[15px] leading-[20px] font-medium flex items-center justify-center transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] active:opacity-60 disabled:opacity-50 disabled:cursor-wait"
       >
         Read All Reviews
       </button>

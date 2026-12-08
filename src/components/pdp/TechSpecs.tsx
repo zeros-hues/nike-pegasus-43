@@ -8,7 +8,11 @@ import {
   TECH_OVERVIEW,
 } from "@/data/pegasus43";
 
-export function TechSpecs() {
+interface TechSpecsProps {
+  disabled?: boolean;
+}
+
+export function TechSpecs({ disabled = false }: TechSpecsProps) {
   const [openIds, setOpenIds] = useState<Record<string, boolean>>({});
 
   const toggleAccordion = (id: string) => {
@@ -18,10 +22,13 @@ export function TechSpecs() {
   return (
     <section
       id="tech-specs"
-      aria-label="Technical specifications and details"
+      aria-labelledby="tech-specs-heading"
       className="w-full px-4 pt-7 pb-4 bg-[#FFFFFF] border-t border-[#E5E5E5]"
     >
-      <h2 className="text-[18px] leading-[24px] font-semibold text-[#111111] tracking-[-0.01em]">
+      <h2
+        id="tech-specs-heading"
+        className="text-[18px] leading-[24px] font-semibold text-[#111111] tracking-[-0.01em]"
+      >
         Performance Details
       </h2>
 
@@ -56,14 +63,20 @@ export function TechSpecs() {
       <div className="mt-4 border-t border-[#CACACB]">
         {ACCORDION_DETAILS.map((item) => {
           const isOpen = Boolean(openIds[item.id]);
+          const buttonId = `accordion-trigger-${item.id}`;
+          const panelId = `accordion-panel-${item.id}`;
+
           return (
             <div key={item.id} className="border-b border-[#CACACB]">
               <button
+                id={buttonId}
                 type="button"
+                disabled={disabled}
+                aria-disabled={disabled}
                 aria-expanded={isOpen}
-                aria-controls={`accordion-panel-${item.id}`}
+                aria-controls={panelId}
                 onClick={() => toggleAccordion(item.id)}
-                className="min-h-[56px] w-full flex items-center justify-between text-left text-[16px] leading-[22px] font-medium text-[#111111] active:opacity-60"
+                className="min-h-[56px] w-full flex items-center justify-between text-left text-[16px] leading-[22px] font-medium text-[#111111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] active:opacity-60 disabled:cursor-wait"
               >
                 <span>{item.title}</span>
                 <svg
@@ -86,7 +99,9 @@ export function TechSpecs() {
 
               {isOpen && (
                 <div
-                  id={`accordion-panel-${item.id}`}
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={buttonId}
                   className="pb-5 text-[14px] leading-[21px] text-[#39393B]"
                 >
                   {item.body}

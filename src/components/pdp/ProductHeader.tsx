@@ -9,6 +9,7 @@ interface ProductHeaderProps {
   priceFormatted: string;
   ratingAverage: number;
   reviewCount: number;
+  disabled?: boolean;
   onRatingClick: () => void;
 }
 
@@ -19,30 +20,39 @@ export function ProductHeader({
   priceFormatted,
   ratingAverage,
   reviewCount,
+  disabled = false,
   onRatingClick,
 }: ProductHeaderProps) {
   return (
     <section
-      aria-label="Product summary"
+      aria-labelledby="product-title"
       className="w-full px-4 pt-4 pb-5 bg-[#FFFFFF]"
     >
-      <h1 className="text-[24px] leading-[30px] font-semibold text-[#111111] tracking-[-0.02em]">
+      <h1
+        id="product-title"
+        className="h-[30px] text-[24px] leading-[30px] font-semibold text-[#111111] tracking-[-0.02em] truncate"
+      >
         {name}
       </h1>
 
-      <p className="mt-1 text-[15px] leading-[21px] font-normal text-[#707072]">
+      <p className="mt-1 h-[21px] text-[15px] leading-[21px] font-normal text-[#707072] truncate">
         {category} · {colorway}
       </p>
 
-      <p className="mt-3 text-[20px] leading-[26px] font-bold text-[#111111] tabular-nums">
+      <p
+        data-testid="price"
+        className="mt-3 h-[26px] text-[20px] leading-[26px] font-bold text-[#111111] tabular-nums"
+      >
         {priceFormatted}
       </p>
 
       <button
         type="button"
+        disabled={disabled}
+        aria-disabled={disabled}
         onClick={onRatingClick}
         aria-label={`Rated ${ratingAverage} out of 5 from ${reviewCount} reviews. Jump to customer reviews`}
-        className="mt-1.5 min-h-[36px] inline-flex items-center gap-2 text-[14px] leading-[20px] font-medium text-[#707072] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] active:opacity-60"
+        className="mt-1.5 h-[36px] inline-flex items-center gap-2 text-[14px] leading-[20px] font-medium text-[#707072] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] active:opacity-60 disabled:cursor-wait"
       >
         <span className="inline-flex items-center gap-0.5" aria-hidden="true">
           {[0, 1, 2, 3, 4].map((starIdx) => (

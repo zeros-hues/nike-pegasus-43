@@ -1,33 +1,23 @@
 "use client";
 
 import React from "react";
-import type { ShoeSizeSku } from "@/data/pegasus43";
 
 interface StickyActionBarProps {
-  selectedSku: ShoeSizeSku | null;
   isAddedFeedback: boolean;
-  isNotified: boolean;
   isWishlisted: boolean;
+  disabled?: boolean;
   onToggleWishlist: () => void;
   onActionClick: () => void;
 }
 
 export function StickyActionBar({
-  selectedSku,
   isAddedFeedback,
-  isNotified,
   isWishlisted,
+  disabled = false,
   onToggleWishlist,
   onActionClick,
 }: StickyActionBarProps) {
-  const isSoldOut = selectedSku?.stock_status === "sold_out";
-
-  let label = "Add to Bag";
-  if (isSoldOut) {
-    label = isNotified ? "Restock Alert Set" : "Notify Me When Back in Stock";
-  } else if (isAddedFeedback) {
-    label = "Added to Bag";
-  }
+  const label = isAddedFeedback ? "Added to Bag" : "Add to Bag";
 
   return (
     <div
@@ -36,10 +26,12 @@ export function StickyActionBar({
     >
       <button
         type="button"
+        disabled={disabled}
+        aria-disabled={disabled}
         onClick={onToggleWishlist}
         aria-label={isWishlisted ? "Remove from Favourite" : "Favourite"}
         aria-pressed={isWishlisted}
-        className="w-[52px] h-[52px] shrink-0 rounded-full border border-[#CACACB] bg-[#FFFFFF] text-[#111111] flex items-center justify-center transition-all duration-150 active:scale-95 active:opacity-60"
+        className="w-[52px] h-[52px] shrink-0 rounded-full border border-[#CACACB] bg-[#FFFFFF] text-[#111111] flex items-center justify-center transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] active:scale-95 active:opacity-60 disabled:opacity-50 disabled:cursor-wait"
       >
         <svg
           width="20"
@@ -58,9 +50,11 @@ export function StickyActionBar({
 
       <button
         type="button"
+        disabled={disabled}
+        aria-disabled={disabled}
         onClick={onActionClick}
-        className={`flex-1 h-[52px] rounded-full text-[15px] leading-[20px] font-semibold px-4 flex items-center justify-center whitespace-nowrap transition-all duration-150 active:scale-95 active:opacity-50 ${
-          isAddedFeedback || (isSoldOut && isNotified)
+        className={`flex-1 h-[52px] rounded-full text-[15px] leading-[20px] font-semibold px-4 flex items-center justify-center whitespace-nowrap transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] active:scale-95 active:opacity-50 disabled:bg-[#CACACB] disabled:cursor-wait disabled:active:scale-100 disabled:active:opacity-100 ${
+          isAddedFeedback
             ? "bg-[#007D48] text-[#FFFFFF]"
             : "bg-[#111111] text-[#FFFFFF]"
         }`}

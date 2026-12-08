@@ -1,13 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   PEGASUS_43_SKUS,
   PRODUCT_META,
   VERIFIED_REVIEWS,
   type ShoeSizeSku,
 } from "@/data/pegasus43";
-import type { SizeGender, SizeUnit } from "./SizeSelector";
 
 export type ActiveSheet = "none" | "size-guide" | "reviews" | "search" | "bag";
 
@@ -20,8 +19,6 @@ export interface BagItem {
 interface PdpSheetsProps {
   activeSheet: ActiveSheet;
   bagItems: BagItem[];
-  sizeGender: SizeGender;
-  sizeUnit: SizeUnit;
   onClose: () => void;
   onJumpToSection: (sectionId: string) => void;
 }
@@ -29,11 +26,32 @@ interface PdpSheetsProps {
 export function PdpSheets({
   activeSheet,
   bagItems,
-  sizeGender,
   onClose,
   onJumpToSection,
 }: PdpSheetsProps) {
   const [searchQuery, setSearchQuery] = useState("");
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (activeSheet === "none") return;
+
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onClose();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      previousFocusRef.current?.focus();
+    };
+  }, [activeSheet, onClose]);
 
   if (activeSheet === "none") return null;
 
@@ -52,15 +70,7 @@ export function PdpSheets({
       className="fixed inset-0 z-50 flex justify-center bg-[#111111]/45"
       role="dialog"
       aria-modal="true"
-      aria-label={
-        activeSheet === "size-guide"
-          ? "Size Guide"
-          : activeSheet === "reviews"
-          ? "All Customer Reviews"
-          : activeSheet === "search"
-          ? "Search Product Page"
-          : "Your Bag"
-      }
+      aria-labelledby="pdp-sheet-title"
       onClick={onClose}
     >
       <div
@@ -70,18 +80,22 @@ export function PdpSheets({
         <div className="w-full max-h-[82dvh] bg-[#FFFFFF] border-t border-[#CACACB] rounded-none flex flex-col">
           {/* Sheet Header */}
           <div className="h-[56px] px-4 border-b border-[#E5E5E5] flex items-center justify-between shrink-0">
-            <h2 className="text-[16px] leading-[22px] font-semibold text-[#111111]">
-              {activeSheet === "size-guide" && "Shoe Size Guide"}
+            <h2
+              id="pdp-sheet-title"
+              className="text-[16px] leading-[22px] font-semibold text-[#111111]"
+            >
+              {activeSheet === "size-guide" && "Unisex Shoe Size Guide"}
               {activeSheet === "reviews" &&
                 `Verified Reviews (${PRODUCT_META.reviewCount})`}
               {activeSheet === "search" && "Search Pegasus 43"}
               {activeSheet === "bag" && "Bag"}
             </h2>
             <button
+              ref={closeButtonRef}
               type="button"
               onClick={onClose}
               aria-label="Close panel"
-              className="w-12 h-12 -mr-2 flex items-center justify-center rounded-full text-[#111111] active:opacity-50"
+              className="w-12 h-12 -mr-2 flex items-center justify-center rounded-full text-[#111111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] active:opacity-50"
             >
               <svg
                 width="20"
@@ -92,6 +106,7 @@ export function PdpSheets({
                 strokeWidth="1.75"
                 strokeLinecap="round"
                 strokeLinejoin="round"
+                aria-hidden="true"
               >
                 <path d="M18 6L6 18M6 6l12 12" />
               </svg>
@@ -108,22 +123,8 @@ export function PdpSheets({
                 </p>
                 <div className="border-t border-[#CACACB]">
                   <div className="grid grid-cols-3 py-2.5 border-b border-[#CACACB] text-[13px] font-semibold text-[#111111]">
-                    <span
-                      className={
-                        sizeGender === "men" ? "underline underline-offset-4" : ""
-                      }
-                    >
-                      US Men
-                    </span>
-                    <span
-                      className={
-                        sizeGender === "women"
-                          ? "underline underline-offset-4"
-                          : ""
-                      }
-                    >
-                      US Women
-                    </span>
+                    <span>US Men</span>
+                    <span>US Women</span>
                     <span>EU</span>
                   </div>
                   {PEGASUS_43_SKUS.map((row) => (
@@ -131,22 +132,8 @@ export function PdpSheets({
                       key={row.sku}
                       className="grid grid-cols-3 py-2.5 border-b border-[#E5E5E5] text-[14px] text-[#111111] tabular-nums"
                     >
-                      <span
-                        className={
-                          sizeGender === "men" ? "font-semibold" : "text-[#4B4B4D]"
-                        }
-                      >
-                        {row.size_us_men}
-                      </span>
-                      <span
-                        className={
-                          sizeGender === "women"
-                            ? "font-semibold"
-                            : "text-[#4B4B4D]"
-                        }
-                      >
-                        {row.size_us_women}
-                      </span>
+                      <span>{row.size_us_men}</span>
+                      <span>{row.size_us_women}</span>
                       <span className="text-[#4B4B4D]">{row.size_eu}</span>
                     </div>
                   ))}
@@ -200,7 +187,7 @@ export function PdpSheets({
                         onClose();
                         onJumpToSection(topic.target);
                       }}
-                      className="min-h-[48px] w-full flex items-center justify-between text-left text-[14px] font-medium text-[#111111]"
+                      className="min-h-[48px] w-full flex items-center justify-between text-left text-[14px] font-medium text-[#111111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]"
                     >
                       <span>{topic.label}</span>
                       <span className="text-[13px] text-[#4B4B4D]">Jump</span>

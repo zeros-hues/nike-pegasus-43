@@ -13,23 +13,22 @@ import { ProductHeader } from "./ProductHeader";
 import {
   SizeSelector,
   formatSkuLabel,
-  type SizeGender,
   type SizeUnit,
 } from "./SizeSelector";
 import { TechSpecs } from "./TechSpecs";
 import { ReviewsSection } from "./ReviewsSection";
 import { StickyActionBar } from "./StickyActionBar";
 import { PdpSheets, type ActiveSheet, type BagItem } from "./PdpSheets";
+import { PdpSkeleton } from "./PdpSkeleton";
 
 export function Pegasus43Pdp() {
+  const [isReady, setIsReady] = useState(false);
+  const [showSkeletonPreview, setShowSkeletonPreview] = useState(false);
   const [sizeUnit, setSizeUnit] = useState<SizeUnit>("US");
-  const [sizeGender, setSizeGender] = useState<SizeGender>("men");
-  const [hideGenderToggle, setHideGenderToggle] = useState(false);
   const [selectedSku, setSelectedSku] = useState<ShoeSizeSku | null>(null);
   const [validationError, setValidationError] = useState(false);
   const [isWishlisted, setIsWishlisted] = useState(false);
   const [bagItems, setBagItems] = useState<BagItem[]>([]);
-  const [notifiedSkus, setNotifiedSkus] = useState<Record<string, boolean>>({});
   const [addedFeedback, setAddedFeedback] = useState(false);
   const [activeSheet, setActiveSheet] = useState<ActiveSheet>("none");
 
@@ -37,12 +36,11 @@ export function Pegasus43Pdp() {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const genderParam = params.get("gender")?.toLowerCase();
-    if (genderParam === "women" || genderParam === "men") {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- sync optional global gender filter from URL query after mount
-      setSizeGender(genderParam);
-      setHideGenderToggle(true);
+    if (params.get("skeleton") === "1") {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional URL preview switch for skeleton inspection
+      setShowSkeletonPreview(true);
     }
+    setIsReady(true);
 
     return () => {
       if (feedbackTimerRef.current) {
@@ -50,6 +48,10 @@ export function Pegasus43Pdp() {
       }
     };
   }, []);
+
+  if (showSkeletonPreview) {
+    return <PdpSkeleton />;
+  }
 
   const bagCount = bagItems.reduce((sum, item) => sum + item.quantity, 0);
 
@@ -61,6 +63,7 @@ export function Pegasus43Pdp() {
   };
 
   const handleSelectSku = (sku: ShoeSizeSku) => {
+    if (sku.stock_status === "sold_out") return;
     setSelectedSku(sku);
     setValidationError(false);
     setAddedFeedback(false);
@@ -76,12 +79,7 @@ export function Pegasus43Pdp() {
       return;
     }
 
-    if (selectedSku.stock_status === "sold_out") {
-      setNotifiedSkus((prev) => ({ ...prev, [selectedSku.sku]: true }));
-      return;
-    }
-
-    const chosenLabel = formatSkuLabel(selectedSku, sizeUnit, sizeGender);
+    const chosenLabel = formatSkuLabel(selectedSku, sizeUnit);
 
     setBagItems((prev) => {
       const existing = prev.find(
@@ -113,11 +111,20 @@ export function Pegasus43Pdp() {
   return (
     <div
       id="top"
+      aria-busy={!isReady}
       className="w-full max-w-[375px] mx-auto bg-[#FFFFFF] min-h-dvh min-[376px]:border-x min-[376px]:border-[#E5E5E5] relative"
     >
+      <a
+        href="#size-selector"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#111111] focus:text-[#FFFFFF] focus:text-[14px] focus:font-medium"
+      >
+        Skip to size selection
+      </a>
+
       {/* Section 0: Top Navigation Bar (56px) */}
       <TopNav
         bagCount={bagCount}
+        disabled={!isReady}
         onBackClick={() => scrollToElement("top")}
         onSearchClick={() => setActiveSheet("search")}
         onBagClick={() => setActiveSheet("bag")}
@@ -135,6 +142,7 @@ export function Pegasus43Pdp() {
           priceFormatted={PRODUCT_META.priceFormatted}
           ratingAverage={PRODUCT_META.ratingAverage}
           reviewCount={PRODUCT_META.reviewCount}
+          disabled={!isReady}
           onRatingClick={() => scrollToElement("reviews-section")}
         />
 
@@ -142,30 +150,29 @@ export function Pegasus43Pdp() {
         <SizeSelector
           skus={PEGASUS_43_SKUS}
           sizeUnit={sizeUnit}
-          sizeGender={sizeGender}
-          hideGenderToggle={hideGenderToggle}
           selectedSku={selectedSku}
           validationError={validationError}
-          notifiedSkus={notifiedSkus}
+          disabled={!isReady}
           onChangeUnit={setSizeUnit}
-          onChangeGender={setSizeGender}
           onSelectSku={handleSelectSku}
           onOpenSizeGuide={() => setActiveSheet("size-guide")}
         />
 
         {/* Section 4: Tech Copy & Performance Details */}
-        <TechSpecs />
+        <TechSpecs disabled={!isReady} />
 
         {/* Section 5: Customer Reviews & Fit Scale */}
-        <ReviewsSection onReadAllReviews={() => setActiveSheet("reviews")} />
+        <ReviewsSection
+          disabled={!isReady}
+          onReadAllReviews={() => setActiveSheet("reviews")}
+        />
       </main>
 
       {/* Section 6: Sticky Bottom Action Bar (76px) */}
       <StickyActionBar
-        selectedSku={selectedSku}
         isAddedFeedback={addedFeedback}
-        isNotified={selectedSku ? Boolean(notifiedSkus[selectedSku.sku]) : false}
         isWishlisted={isWishlisted}
+        disabled={!isReady}
         onToggleWishlist={() => setIsWishlisted((prev) => !prev)}
         onActionClick={handlePrimaryAction}
       />
@@ -174,8 +181,6 @@ export function Pegasus43Pdp() {
       <PdpSheets
         activeSheet={activeSheet}
         bagItems={bagItems}
-        sizeGender={sizeGender}
-        sizeUnit={sizeUnit}
         onClose={() => setActiveSheet("none")}
         onJumpToSection={scrollToElement}
       />

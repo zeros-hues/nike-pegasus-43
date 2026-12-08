@@ -87,10 +87,10 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerLeave={handlePointerUp}
-        className="flex w-full h-full overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar cursor-grab active:cursor-grabbing focus:outline-none"
+        className="flex w-full h-full overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar cursor-grab active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#111111]"
         role="region"
         aria-roledescription="carousel"
-        aria-label="Nike Pegasus 43 angles"
+        aria-label="Nike Pegasus 43 product views. Use left or right arrow keys to switch angles."
       >
         {slides.map((slide, index) => (
           <div
@@ -102,10 +102,12 @@ export function HeroCarousel({ slides }: HeroCarouselProps) {
               alt={slide.alt}
               width={375}
               height={375}
+              data-testid={index === 0 ? "main-photo" : undefined}
               priority={index === 0}
-              loading="eager"
+              fetchPriority={index === 0 ? "high" : "auto"}
+              loading={index === 0 ? "eager" : "lazy"}
               draggable={false}
-              sizes="375px"
+              sizes="(max-width: 375px) 100vw, 375px"
               className="w-full h-full object-cover select-none"
             />
           </div>
