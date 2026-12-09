@@ -1,0 +1,98 @@
+name: Vercel Preview & PR Speed Budget Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  deployment_status:
+
+jobs:
+  pr-and-push-budget-check:
+    if: github.event_name != 'deployment_status'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run TypeScript, ESLint, and repository tests
+        run: |
+          npx tsc --noEmit
+          npm run lint
+          npm test
+
+      - name: Build production app
+        run: npm run build
+
+      - name: Audit local production build against speed-budget.json
+        run: |
+          npm run start -- -p 3000 &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID || true" EXIT
+          for i in $(seq 1 30); do curl -fsS http://localhost:3000 >/dev/null && break; sleep 1; done
+          npx --yes lighthouse http://localhost:3000/ \
+            --output=json \
+            --output-path=/tmp/lighthouse-local.json \
+            --form-factor=mobile \
+            --screenEmulation.mobile=true \
+            --screenEmulation.width=375 \
+            --screenEmulation.height=812 \
+            --screenEmulation.deviceScaleFactor=3 \
+            --throttling-method=simulate \
+            --throttling.rttMs=150 \
+            --throttling.throughputKbps=1638.4 \
+            --throttling.cpuSlowdownMultiplier=4 \
+            --chrome-flags="--headless=new --no-sandbox" \
+            --quiet
+          node scripts/check-speed-budget.mjs --report=/tmp/lighthouse-local.json
+
+  vercel-preview-deploy-gate:
+    if: >-
+      github.event_name == 'deployment_status' &&
+      github.event.deployment_status.state == 'success' &&
+      github.event.deployment_status.target_url != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run repository unit and stock contract tests
+        run: npm test
+
+      - name: Run Slow 4G mobile Lighthouse check on Vercel deploy
+        env:
+          TARGET_URL: ${{ github.event.deployment_status.target_url }}
+        run: |
+          npx --yes lighthouse "$TARGET_URL" \
+            --output=json \
+            --output-path=/tmp/lighthouse-preview.json \
+            --form-factor=mobile \
+            --screenEmulation.mobile=true \
+            --screenEmulation.width=375 \
+            --screenEmulation.height=812 \
+            --screenEmulation.deviceScaleFactor=3 \
+            --throttling-method=simulate \
+            --throttling.rttMs=150 \
+            --throttling.throughputKbps=1638.4 \
+            --throttling.cpuSlowdownMultiplier=4 \
+            --chrome-flags="--headless=new --no-sandbox" \
+            --quiet
+          node scripts/check-speed-budget.mjs --report=/tmp/lighthouse-preview.json

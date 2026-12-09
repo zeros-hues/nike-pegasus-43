@@ -103,3 +103,32 @@ test("Nike Swoosh studio assets and 44px touch targets are configured", () => {
   );
   assert.ok(sizeSource.includes("h-[48px]"), "Expected 48px (> 44px budget) size buttons");
 });
+
+test("CI workflow, benchmark report, and reproducible prompt are present", () => {
+  const workflow = fs.readFileSync(
+    path.join(ROOT, ".github/workflows/vercel-preview-speed-check.yml"),
+    "utf8"
+  );
+  assert.ok(workflow.includes("deployment_status"), "Expected Vercel preview trigger");
+  assert.ok(workflow.includes("npm test"), "Expected npm test in CI");
+  assert.ok(workflow.includes("check-speed-budget.mjs"), "Expected speed-budget gate");
+
+  const promptDoc = fs.readFileSync(
+    path.join(ROOT, "prompts/vercel-launch-and-lighthouse.md"),
+    "utf8"
+  );
+  assert.ok(promptDoc.includes("lighthouse"), "Expected Lighthouse prompt instructions");
+
+  const readme = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
+  assert.ok(
+    readme.includes("https://nike-pegasus-43-theta.vercel.app/"),
+    "Expected live Vercel URL in README"
+  );
+  assert.ok(
+    readme.includes("Reproducible Vercel Launch & Lighthouse Prompt"),
+    "Expected prompt section in README"
+  );
+
+  const nikeBenchmark = readJson("reports/slow-4g-mobile/lighthouse-nike-live.json");
+  assert.ok(nikeBenchmark.categories?.performance?.score !== undefined);
+});
