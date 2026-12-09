@@ -1,7 +1,8 @@
-# Nike Pegasus 43 (`375px`) — Slow 4G & 4× CPU Throttle Test Report
+# Nike Pegasus 43 (`375px`) — Vercel Slow 4G Mobile Audit & Verification Report
 
-**Product:** Nike Pegasus 43 (`HV7521-001`, Black/White-Volt)  
-**Target Profile:** `web-platform-slow-4g-mobile` (`375 × 812` CSS px, `3×` DPR, `mobile: true`, Slow 4G + `4×` CPU slowdown)  
+**Live Deployment:** [https://nike-pegasus-43-theta.vercel.app/](https://nike-pegasus-43-theta.vercel.app/)  
+**Product:** Nike Pegasus 43 (`HV7521-001`, Black/White-Volt, `$140.00`)  
+**Target Profile:** `375 × 812` CSS px, `3×` DPR, `mobile: true`, Slow 4G + `4×` CPU slowdown  
 **Speed Budget (`speed-budget.json`):**
 - `performance_score_min`: `90`
 - `size_grid_shift_px_max`: `0`
@@ -9,64 +10,51 @@
 
 ---
 
-## 1. Lighthouse Mobile Audit (`simulated` Slow 4G + `4×` CPU)
+## 1. Live Vercel Lighthouse Mobile Audit (`simulated` Slow 4G + `4×` CPU)
 
+Audited target: [`https://nike-pegasus-43-theta.vercel.app/`](https://nike-pegasus-43-theta.vercel.app/)  
 Settings: `formFactor: mobile`, `throttlingMethod: simulate`, `rttMs: 150`, `throughputKbps: 1638.4`, `cpuSlowdownMultiplier: 4`, `screenEmulation: 375 × 812 @ 3x DPR`.  
-Raw artifact: [`lighthouse-slow4g.json`](./lighthouse-slow4g.json)
+Raw JSON artifact: [`lighthouse-slow4g.json`](./lighthouse-slow4g.json)
 
 | Category / Metric | Measured Value | Budget / Target | Result |
 |---|---|---|---|
 | **Performance Score** | **98** | `>= 90` | **PASS** |
 | **Accessibility Score** | **100** | `100` | **PASS** |
+| **Best Practices Score** | **100** | `100` | **PASS** |
+| **SEO Score** | **100** | `100` | **PASS** |
 | **Cumulative Layout Shift (CLS)** | **0** | `0` | **PASS** |
-| **First Contentful Paint (FCP)** | **0.8 s** (`808 ms`) | — | **PASS** |
-| **Largest Contentful Paint (LCP)** | **2.3 s** (`2324 ms`) | — | **PASS** |
-| **Total Blocking Time (TBT)** | **90 ms** (`86.5 ms`) | — | **PASS** |
-| **Speed Index** | **1.9 s** (`1926 ms`) | — | **PASS** |
-| **Time to Interactive (TTI)** | **3.1 s** (`3061 ms`) | — | **PASS** |
+| **First Contentful Paint (FCP)** | **1.0 s** (`957 ms`) | — | **PASS** |
+| **Largest Contentful Paint (LCP)** | **1.6 s** (`1626 ms`) | — | **PASS** |
+| **Total Blocking Time (TBT)** | **160 ms** (`160.5 ms`) | — | **PASS** |
+| **Speed Index** | **1.6 s** (`1582 ms`) | — | **PASS** |
+| **Time to Interactive (TTI)** | **2.1 s** (`2102 ms`) | — | **PASS** |
 
 ---
 
-## 2. Live Chrome CDP Throttled Trace (Real Slow 4G + `4×` CPU)
+## 2. Live Vercel `375 × 812` Skeleton Alignment & Stock Verification
 
-Settings: Headless Chrome `375 × 812` @ `3×` DPR, cache disabled, `Network.emulateNetworkConditions` (`latency: 562.5 ms`, `downloadThroughput: 1474.56 Kbps`, `uploadThroughput: 675 Kbps`), `Emulation.setCPUThrottlingRate(4)`.
-
-### Size Grid Vertical Stability (`[data-testid="size-grid"]`)
-| Lifecycle Stage | `top` (CSS px) | `height` (CSS px) | Shift vs. Initial |
-|---|---|---|---|
-| `DOMContentLoaded` | `676` | `510` | `0 px` |
-| `fonts.ready` | `676` | `510` | `0 px` |
-| `window.load` | `676` | `510` | `0 px` |
-| `post-networkidle` | `676` | `510` | `0 px` |
-
-- **Total Size-Grid Vertical Shift (`size_grid_shift_px_max`):** **`0 px`** (**PASS**)
-- **Runtime Trace Timings:** `fcpMs: 1948 ms`, `lcpMs: 1960 ms`, `clsTotal: 0.00023` (`shifts: []`), `horizontalOverflowPx: 0`
-
-### Watched Elements & Touch Target Verification
-| Selector | Observed Count / Dimensions | Requirement | Result |
-|---|---|---|---|
-| `[data-testid="main-photo"]` | `375 × 375 px` (serves `w=1200` at `3×` DPR) | `1:1` reserved space, LCP element | **PASS** |
-| `[data-testid="price"]` | `top: 514 px`, `height: 26 px` | Locked height above size grid | **PASS** |
-| `[data-testid="size-grid"]` | Present (`height: 510 px`) | `0 px` vertical shift | **PASS** |
-| `[data-testid="size-button"]` | `22` buttons; `min(width, height) = 48 px` | `>= 44 px` | **PASS** |
-| `[data-testid="size-button-sold-out"]` | `4` buttons; `100%` `disabled === true`; `min(width, height) = 48 px` | `>= 44 px`, non-tappable, full size | **PASS** |
+- **Skeleton (`/?skeleton=1`) vs. Live (`/`):** `[data-testid="size-grid"]` measured at identical **`y = 764.66 px`** (`height = 509.96 px`) across both views (**`0 px` vertical delta**).
+- **Disabled Loading Controls:** Inside `[role="status"][aria-busy="true"]`, `38 / 38` interactive buttons render disabled (`disabled` + `aria-disabled="true"`) alongside the icon-free `#F6F6F6` hero box, locked typographic bars, and `32px` (`31.99 × 31.99 px`) circular `Colorway` skeleton swatch.
+- **UI & Assets:** Hero `[data-testid="main-photo"]` (`360 × 360 px`) serves the studio `Black/White-Volt` lateral shot featuring the white Nike Swoosh (`0` console errors, `0` failed requests, `0 px` horizontal overflow); `[data-testid="colorway-option"]` renders the `32px` circular diagonal multi-stop swatch (`#111111`, `#FFFFFF`, `#CEFF00`) with only the selected display name shown in the `Colorway` header.
+- **8 December 2026 Stock Breakdown (`26` sizes, `815` total units):**
+  - **`in_stock` (`10` sizes, 795 units):** `M 5.5 / W 7` (9), `M 6.5 / W 8` (18), `M 7 / W 8.5` (46), `M 7.5 / W 9` (87), `M 8 / W 9.5` (124), `M 9.5 / W 11` (142), `M 10.5 / W 12` (168), `M 11 / W 12.5` (111), `M 12 / W 13.5` (63), `M 12.5 / W 14` (27).
+  - **`low_stock` (`7` sizes, 20 units):** `M 3.5 / W 5` (1), `M 4 / W 5.5` (2), `M 5 / W 6.5` (4), `M 8.5 / W 10` (3), `M 13 / W 14.5` (5), `M 13.5 / W 15` (2), `M 14.5 / W 16` (3).
+  - **`sold_out` (`9` sizes, `0` units):** `M 4.5 / W 6`, `M 6 / W 7.5`, `M 9 / W 10.5`, `M 10 / W 11.5`, `M 11.5 / W 13`, `M 14 / W 15.5`, `M 15 / W 16.5`, `M 15.5 / W 17`, `M 16 / W 17.5`.
+- **Interactive Size Matrix Checks:**
+  - Forced click on sold-out `M 4.5 / W 6` (`disabled === true`) triggers zero selection.
+  - Tapping low-stock `M 3.5 / W 5` activates `aria-checked="true"` and updates the `36px` status bar to `"Only a few left: 1 remaining."`.
 
 ---
 
-## 3. Skeleton-to-Live Alignment & Accessibility Verification (`375 × 812` Browser Check)
+## 3. Repository Automated Test Check
 
-- **Skeleton (`/?skeleton=1`) vs. Live (`/`):** `[data-testid="size-grid"]` measured at identical `y = 660.10 px` (`height: 509.96 px`) across both views (`0 px` delta).
-- **Disabled While Loading:** All `37 / 37` interactive buttons inside `PdpSkeleton` (`3` TopNav controls, `2` `US | EU` toggle buttons, `Size Guide`, `26` size tiles, `2` accordion headers, `Read All Reviews`, `Favourite`, `Add to Bag`) have `disabled === true` and `aria-disabled="true"` under `role="status"` + `aria-busy="true"`, while static section headings and chrome labels render immediately (`"Checking availability…"` shown in the `36px` status bar).
-- **Interactive Stock States:**
-  - Clicking disabled sold-out size `M 3.5 / W 5` triggers zero selection and zero status change.
-  - Clicking low-stock size `M 4 / W 5.5` selects it (`aria-checked="true"`) and updates the `36px` status bar to `"Only a few left: 4 remaining."`.
-- **Console / Network / Overflow:** `0` console errors, `0` failed requests, `0 px` horizontal overflow.
+Run `npm test` (`tests/pdp-stock-and-budget.test.mjs`) to verify the `26`-size stock snapshot invariants (`10` in stock, `7` low stock, `9` sold out, `815` units), Lighthouse budget pass criteria, Swoosh image assets, and `>= 44px` touch target classes.
 
 ---
 
 ## 4. Visual Evidence (`./screenshots/`)
 
-- [01-semantic-skeleton-375x812.png](./screenshots/01-semantic-skeleton-375x812.png) — Icon-free semantic proportional skeleton (`?skeleton=1`) with all buttons disabled
-- [02-live-pdp-default-375x812.png](./screenshots/02-live-pdp-default-375x812.png) — Initial live `375 × 812` PDP view (`TopNav`, `1:1` hero, `ProductHeader`, sticky `SizeSelector` header)
-- [03-live-pdp-low-stock-selected-375x812.png](./screenshots/03-live-pdp-low-stock-selected-375x812.png) — Disabled sold-out `M 3.5 / W 5` alongside selected low-stock `M 4 / W 5.5`
-- [04-size-grid-3col-375x812.png](./screenshots/04-size-grid-3col-375x812.png) — Full 3-column dual-gender 26-size grid (`M 3.5 / W 5` – `M 16 / W 17.5`)
+- [01-semantic-skeleton-375x812.png](./screenshots/01-semantic-skeleton-375x812.png) — Icon-free loading skeleton (`/?skeleton=1`) with locked height bars and `32px` circular colorway pulse placeholder (`aria-busy="true"`)
+- [02-live-pdp-default-375x812.png](./screenshots/02-live-pdp-default-375x812.png) — Live `375 × 812` PDP default view featuring the Nike Swoosh hero photo and compact circular `Black/White-Volt` swatch
+- [03-live-pdp-low-stock-selected-375x812.png](./screenshots/03-live-pdp-low-stock-selected-375x812.png) — Tapped low-stock `M 3.5 / W 5` (`"Only a few left: 1 remaining."`) alongside crossed-out sold-out sizes and sticky `Add to Bag` bar
+- [04-size-grid-3col-375x812.png](./screenshots/04-size-grid-3col-375x812.png) — Unselected 3-column `26`-size matrix (`M 3.5 / W 5` – `M 16 / W 17.5`)
