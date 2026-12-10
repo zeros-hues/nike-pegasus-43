@@ -256,7 +256,7 @@ export function SizeSelector({
                     onSelectSku(item);
                   }
                 }}
-                className={`relative h-[48px] w-full rounded-none flex items-center justify-center px-1.5 text-[13px] font-medium leading-none tabular-nums whitespace-nowrap overflow-hidden transition-[background-color,border-color,color,transform,opacity] duration-[180ms] [transition-timing-function:var(--ease-nike-snap)] nike-motion-safe focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] active:scale-[0.97] disabled:active:scale-100 ${tileClasses}`}
+                className={`relative h-[48px] w-full rounded-[4px] flex items-center justify-center px-1.5 text-[13px] font-medium leading-none tabular-nums whitespace-nowrap overflow-hidden transition-[background-color,border-color,color,transform,opacity] duration-[180ms] [transition-timing-function:var(--ease-nike-snap)] nike-motion-safe focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] active:scale-[0.97] disabled:active:scale-100 ${tileClasses}`}
               >
                 {isLowStock && (
                   <span

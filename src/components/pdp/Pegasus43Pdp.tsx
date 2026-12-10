@@ -234,9 +234,7 @@ export function Pegasus43Pdp() {
         bagCount={bagCount}
         isScrolled={isScrolled}
         disabled={!isReady}
-        onBackClick={() => scrollToElement("top")}
         onSearchClick={() => setActiveSheet("search")}
-        onMenuClick={() => setActiveSheet("menu")}
       />
 
       <main className="pb-[104px]">

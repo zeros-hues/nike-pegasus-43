@@ -49,7 +49,7 @@ export function ProductCarouselSection({
               data-testid="carousel-card"
               className="w-[192px] h-[300px] shrink-0 snap-start flex flex-col"
             >
-              {/* 192x192 Studio Image Card (#F5F5F5) + 48px Wishlist Hit Target (36px white circle at 10px inset) */}
+              {/* 192x192 Studio Image Card (#F5F5F5, crisp 0px square corners) + 48px Wishlist Hit Target (36px white circle at 10px inset) */}
               <div className="relative w-[192px] h-[192px] bg-[#F5F5F5] shrink-0 overflow-hidden">
                 <Image
                   src={item.imageSrc}

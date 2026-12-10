@@ -75,7 +75,7 @@ export function DeliveryTrustSection({
 
         <form
           onSubmit={handleCheckSubmit}
-          className="mt-2.5 relative h-[48px] rounded-[8px] border border-[#CACACB] bg-[#FFFFFF] focus-within:border-[#111111] transition-colors duration-150 nike-motion-safe flex items-center"
+          className="mt-2.5 relative h-[48px] rounded-[4px] border border-[#CACACB] bg-[#FFFFFF] focus-within:border-[#111111] transition-colors duration-150 nike-motion-safe flex items-center"
         >
           <input
             type="text"
@@ -91,14 +91,14 @@ export function DeliveryTrustSection({
                 setFeedback({ kind: "idle" });
               }
             }}
-            className="w-full h-full pl-3.5 pr-[76px] rounded-[8px] bg-transparent text-[14px] text-[#111111] placeholder:text-[#707072] tabular-nums outline-none disabled:cursor-wait"
+            className="w-full h-full pl-3.5 pr-[76px] rounded-[4px] bg-transparent text-[14px] text-[#111111] placeholder:text-[#707072] tabular-nums outline-none disabled:cursor-wait"
           />
           <button
             type="submit"
             disabled={disabled}
             aria-disabled={disabled}
             data-testid="pincode-check-button"
-            className={`absolute right-0 top-0 h-[48px] min-w-[64px] px-3.5 rounded-r-[8px] flex items-center justify-center text-[14px] font-medium transition-[color,transform,opacity] duration-150 [transition-timing-function:var(--ease-nike-snap)] nike-motion-safe focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#111111] active:scale-95 disabled:cursor-wait ${
+            className={`absolute right-0 top-0 h-[48px] min-w-[64px] px-3.5 rounded-r-[4px] flex items-center justify-center text-[14px] font-medium transition-[color,transform,opacity] duration-150 [transition-timing-function:var(--ease-nike-snap)] nike-motion-safe focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#111111] active:scale-95 disabled:cursor-wait ${
               pincode.length > 0 ? "text-[#111111]" : "text-[#9E9EA0]"
             }`}
           >

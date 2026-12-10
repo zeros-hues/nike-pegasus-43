@@ -42,7 +42,7 @@ export function TechSpecs({
         {KEY_SPECS.map((spec, idx) => (
           <div
             key={spec.label}
-            className={`bg-[#F5F5F5] px-3.5 py-3 rounded-none flex flex-col justify-center ${
+            className={`bg-[#F5F5F5] px-3.5 py-3 rounded-[4px] flex flex-col justify-center ${
               idx >= 2 ? "min-h-[84px]" : "min-h-[64px]"
             }`}
           >

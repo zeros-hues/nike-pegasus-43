@@ -70,7 +70,7 @@ export function ReviewsSection({
       <div
         role="img"
         aria-label="Fit consensus: True to Size on a scale from Runs Small to Runs Large"
-        className="bg-[#F5F5F5] p-4 rounded-none mb-5"
+        className="bg-[#F5F5F5] p-4 rounded-[4px] mb-5"
       >
         <div className="flex items-center justify-between mb-3.5">
           <span className="text-[13px] leading-[18px] font-medium text-[#4B4B4D]">
@@ -108,7 +108,7 @@ export function ReviewsSection({
         {COMMON_FACTORS.map((item) => (
           <div
             key={item.factor}
-            className="border border-[#E5E5E5] bg-[#FFFFFF] px-3.5 py-2.5 rounded-none flex flex-col justify-center"
+            className="border border-[#E5E5E5] bg-[#FFFFFF] px-3.5 py-2.5 rounded-[4px] flex flex-col justify-center"
           >
             <span className="text-[13px] leading-[18px] text-[#4B4B4D]">
               {item.factor}
@@ -125,7 +125,7 @@ export function ReviewsSection({
         {topReviews.map((review) => (
           <article
             key={review.id}
-            className="min-h-[149px] border border-[#CACACB] rounded-none bg-[#FFFFFF] p-4"
+            className="min-h-[149px] border border-[#CACACB] rounded-[4px] bg-[#FFFFFF] p-4"
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">

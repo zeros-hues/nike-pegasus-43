@@ -1,7 +1,6 @@
 import React from "react";
 import { COMMON_FACTORS, KEY_SPECS, PEGASUS_43_SKUS } from "@/data/pegasus43";
 import {
-  NikeBackIcon,
   NikeBagIcon,
   NikeChevronIcon,
   NikeHeartIcon,
@@ -24,28 +23,16 @@ export function PdpSkeleton() {
       {/* Section 0: Static Top Navigation Chrome (disabled while loading) */}
       <header
         aria-label="Primary navigation"
-        className="sticky top-0 z-30 h-[56px] w-full bg-[#FFFFFF] shadow-[inset_0_-1px_0_#E5E5E5] flex items-center justify-between px-1"
+        className="sticky top-0 z-30 h-[56px] w-full bg-[#FFFFFF] shadow-[inset_0_-1px_0_#E5E5E5] flex items-center justify-between pl-4 pr-1"
       >
-        <button
-          type="button"
-          disabled
-          aria-disabled="true"
-          aria-label="Back to Running Shoes"
-          className="w-12 h-12 shrink-0 flex items-center justify-center rounded-full text-[#9E9EA0] cursor-wait"
+        <span
+          aria-hidden="true"
+          className="h-12 pr-3 flex items-center text-[#111111]"
         >
-          <NikeBackIcon />
-        </button>
-
-        <div className="flex-1 flex items-center justify-center min-w-0">
-          <span
-            aria-hidden="true"
-            className="h-12 px-2 flex items-center justify-center text-[#111111]"
-          >
-            <svg width="52" height="19" viewBox="0 0 100 36" fill="currentColor">
-              <path d="M98.5 1.8L27.2 31.9c-5.8 2.4-10.7 3.6-14.6 3.6-4.7 0-8.1-1.6-10.1-4.8-1.9-3-1.8-7.4.3-13.1C4.5 13 7.7 8.1 12.4 2.7c-2.6 5.2-3.3 9.4-2 12.6 1.2 3.1 4.2 4.6 8.9 4.6 2.8 0 6.3-.6 10.6-1.9L98.5 1.8z" />
-            </svg>
-          </span>
-        </div>
+          <svg width="54" height="20" viewBox="0 0 100 36" fill="currentColor">
+            <path d="M98.5 1.8L27.2 31.9c-5.8 2.4-10.7 3.6-14.6 3.6-4.7 0-8.1-1.6-10.1-4.8-1.9-3-1.8-7.4.3-13.1C4.5 13 7.7 8.1 12.4 2.7c-2.6 5.2-3.3 9.4-2 12.6 1.2 3.1 4.2 4.6 8.9 4.6 2.8 0 6.3-.6 10.6-1.9L98.5 1.8z" />
+          </svg>
+        </span>
 
         <div className="flex items-center shrink-0">
           <button
@@ -256,7 +243,7 @@ export function PdpSkeleton() {
                 aria-disabled="true"
                 tabIndex={-1}
                 aria-label={`${item.size_label}, checking availability`}
-                className="h-[48px] w-full rounded-none border border-[#E5E5E5] bg-[#FFFFFF] text-[#9E9EA0] flex items-center justify-center px-1.5 text-[13px] font-medium leading-none tabular-nums whitespace-nowrap overflow-hidden cursor-wait"
+                className="h-[48px] w-full rounded-[4px] border border-[#E5E5E5] bg-[#FFFFFF] text-[#9E9EA0] flex items-center justify-center px-1.5 text-[13px] font-medium leading-none tabular-nums whitespace-nowrap overflow-hidden cursor-wait"
               >
                 <span>{item.size_label}</span>
               </button>
@@ -295,7 +282,7 @@ export function PdpSkeleton() {
             {KEY_SPECS.map((spec, idx) => (
               <div
                 key={spec.label}
-                className={`bg-[#F5F5F5] px-3.5 py-3 rounded-none flex flex-col justify-center ${
+                className={`bg-[#F5F5F5] px-3.5 py-3 rounded-[4px] flex flex-col justify-center ${
                   idx >= 2 ? "min-h-[84px]" : "min-h-[64px]"
                 }`}
               >
@@ -355,7 +342,7 @@ export function PdpSkeleton() {
 
             <div
               aria-hidden="true"
-              className="mt-2.5 h-[48px] w-full rounded-[8px] bg-[#F5F5F5] skeleton-pulse"
+              className="mt-2.5 h-[48px] w-full rounded-[4px] bg-[#F5F5F5] skeleton-pulse"
             />
 
             <div className="mt-1 h-[24px]" aria-hidden="true" />
@@ -416,7 +403,7 @@ export function PdpSkeleton() {
             </div>
           </div>
 
-          <div className="bg-[#F5F5F5] p-4 rounded-none mb-5">
+          <div className="bg-[#F5F5F5] p-4 rounded-[4px] mb-5">
             <div className="flex items-center justify-between mb-3.5">
               <span className="text-[13px] leading-[18px] font-medium text-[#4B4B4D]">
                 Fit Consensus
@@ -444,7 +431,7 @@ export function PdpSkeleton() {
             {COMMON_FACTORS.map((item) => (
               <div
                 key={item.factor}
-                className="border border-[#E5E5E5] bg-[#FFFFFF] px-3.5 py-2.5 rounded-none flex flex-col justify-center"
+                className="border border-[#E5E5E5] bg-[#FFFFFF] px-3.5 py-2.5 rounded-[4px] flex flex-col justify-center"
               >
                 <span className="text-[13px] leading-[18px] text-[#4B4B4D]">
                   {item.factor}
@@ -460,7 +447,7 @@ export function PdpSkeleton() {
             {[0, 1].map((card) => (
               <div
                 key={card}
-                className="min-h-[149px] border border-[#E5E5E5] rounded-none bg-[#FFFFFF] p-4"
+                className="min-h-[149px] border border-[#E5E5E5] rounded-[4px] bg-[#FFFFFF] p-4"
               >
                 <div className="h-[20px] flex items-center justify-between">
                   <div className="h-[14px] w-[110px] bg-[#E5E5E5] skeleton-pulse" />

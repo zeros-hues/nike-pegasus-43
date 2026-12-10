@@ -86,7 +86,7 @@ export function PdpSheets({
         className="w-full max-w-[375px] h-full flex flex-col justify-end"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="nike-sheet-enter w-full max-h-[82dvh] bg-[#FFFFFF] border-t border-[#CACACB] rounded-none flex flex-col">
+        <div className="nike-sheet-enter w-full max-h-[82dvh] bg-[#FFFFFF] border-t border-[#CACACB] rounded-t-[8px] flex flex-col">
           {/* Sheet Header */}
           <div className="h-[56px] px-4 border-b border-[#E5E5E5] flex items-center justify-between shrink-0">
             <h2
@@ -147,7 +147,7 @@ export function PdpSheets({
                 {VERIFIED_REVIEWS.map((review) => (
                   <article
                     key={review.id}
-                    className="border border-[#CACACB] rounded-none p-4 bg-[#FFFFFF]"
+                    className="border border-[#CACACB] rounded-[4px] p-4 bg-[#FFFFFF]"
                   >
                     <div className="flex items-center justify-between mb-1">
                       <span className="text-[14px] font-semibold text-[#111111]">
@@ -215,7 +215,7 @@ export function PdpSheets({
                     {bagItems.map((entry) => (
                       <div
                         key={`${entry.sku.sku}-${entry.sizeLabel}`}
-                        className="border border-[#CACACB] rounded-none p-3.5 flex items-center justify-between"
+                        className="border border-[#CACACB] rounded-[4px] p-3.5 flex items-center justify-between"
                       >
                         <div>
                           <p className="text-[15px] font-semibold text-[#111111]">

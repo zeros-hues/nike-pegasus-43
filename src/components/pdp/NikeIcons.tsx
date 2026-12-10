@@ -4,72 +4,69 @@ interface IconProps {
   className?: string;
 }
 
-export function NikeBackIcon({ className = "w-[22px] h-[22px]" }: IconProps) {
+/** Nike open-loop monoline Search icon */
+export function NikeSearchIcon({ className = "w-[24px] h-[24px]" }: IconProps) {
   return (
     <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.65"
-      strokeLinecap="round"
-      strokeLinejoin="round"
       aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 24 24"
+      role="img"
+      width="24px"
+      height="24px"
+      fill="none"
       className={className}
     >
-      <path d="M15 18l-6-6 6-6" />
+      <path
+        stroke="currentColor"
+        strokeWidth="1.5"
+        d="M13.962 16.296a6.716 6.716 0 01-3.462.954 6.728 6.728 0 01-4.773-1.977A6.728 6.728 0 013.75 10.5c0-1.864.755-3.551 1.977-4.773A6.728 6.728 0 0110.5 3.75c1.864 0 3.551.755 4.773 1.977A6.728 6.728 0 0117.25 10.5a6.726 6.726 0 01-.921 3.407c-.517.882-.434 1.988.289 2.711l3.853 3.853"
+      />
     </svg>
   );
 }
 
-/** Nike open-loop monoline Search icon (clean break before diagonal stem) */
-export function NikeSearchIcon({ className = "w-[22px] h-[22px]" }: IconProps) {
+/** Nike continuous single-stroke Shopping Bag icon */
+export function NikeBagIcon({ className = "w-[24px] h-[24px]" }: IconProps) {
   return (
     <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.65"
-      strokeLinecap="round"
-      strokeLinejoin="round"
       aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 24 24"
+      role="img"
+      width="24px"
+      height="24px"
+      fill="none"
       className={className}
     >
-      <path d="M20.25 20.25L15.1 15.1A6.5 6.5 0 1 1 16.6 12.6" />
-    </svg>
-  );
-}
-
-/** Nike continuous single-stroke Shopping Bag icon with shoulder break */
-export function NikeBagIcon({ className = "w-[22px] h-[22px]" }: IconProps) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.65"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d="M16 8.5h3.5v8a3.5 3.5 0 0 1-3.5 3.5H8a3.5 3.5 0 0 1-3.5-3.5v-8h10V6.25a2.5 2.5 0 0 0-5 0V8.5" />
+      <path
+        stroke="currentColor"
+        strokeWidth="1.5"
+        d="M8.25 8.25V6a2.25 2.25 0 012.25-2.25h3a2.25 2.25 0 110 4.5H3.75v8.25a3.75 3.75 0 003.75 3.75h9a3.75 3.75 0 003.75-3.75V8.25H17.5"
+      />
     </svg>
   );
 }
 
 /** Nike minimal 3-bar horizontal Menu icon */
-export function NikeMenuIcon({ className = "w-[22px] h-[22px]" }: IconProps) {
+export function NikeMenuIcon({ className = "w-[24px] h-[24px]" }: IconProps) {
   return (
     <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.65"
-      strokeLinecap="round"
       aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 24 24"
+      role="img"
+      width="24px"
+      height="24px"
+      fill="none"
       className={className}
     >
-      <path d="M4 6.75h16M4 12h16M4 17.25h16" />
+      <path
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        d="M4 6.75h16M4 12h16M4 17.25h16"
+      />
     </svg>
   );
 }
