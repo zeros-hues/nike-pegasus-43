@@ -4,14 +4,16 @@ import React from "react";
 
 interface TopNavProps {
   bagCount: number;
+  isScrolled?: boolean;
   disabled?: boolean;
   onBackClick: () => void;
   onSearchClick: () => void;
-  onBagClick: () => void;
+  onBagClick?: () => void;
 }
 
 export function TopNav({
   bagCount,
+  isScrolled = false,
   disabled = false,
   onBackClick,
   onSearchClick,
@@ -19,7 +21,11 @@ export function TopNav({
 }: TopNavProps) {
   return (
     <header
-      className="sticky top-0 z-30 h-[56px] w-full bg-[#FFFFFF] shadow-[inset_0_-1px_0_#E5E5E5] relative flex items-center justify-between px-1"
+      className={`sticky top-0 z-30 h-[56px] w-full relative flex items-center justify-between px-1 transition-[background-color,box-shadow] duration-200 [transition-timing-function:var(--ease-nike-out)] nike-motion-safe ${
+        isScrolled
+          ? "bg-[#FFFFFF]/95 backdrop-blur-[6px] shadow-[inset_0_-1px_0_#CACACB]"
+          : "bg-[#FFFFFF] shadow-[inset_0_-1px_0_#E5E5E5]"
+      }`}
       aria-label="Primary navigation"
     >
       {/* Left: Back button */}
@@ -29,7 +35,7 @@ export function TopNav({
         aria-disabled={disabled}
         onClick={onBackClick}
         aria-label="Back to Running Shoes"
-        className="w-12 h-12 flex items-center justify-center rounded-full text-[#111111] transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] active:opacity-50 disabled:opacity-50 disabled:cursor-wait"
+        className="w-12 h-12 flex items-center justify-center rounded-full text-[#111111] transition-[transform,opacity] duration-150 [transition-timing-function:var(--ease-nike-snap)] nike-motion-safe focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] active:scale-95 active:opacity-50 disabled:opacity-50 disabled:cursor-wait"
       >
         <svg
           width="22"
@@ -71,7 +77,7 @@ export function TopNav({
           aria-disabled={disabled}
           onClick={onSearchClick}
           aria-label="Search product details"
-          className="w-12 h-12 flex items-center justify-center rounded-full text-[#111111] transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] active:opacity-50 disabled:opacity-50 disabled:cursor-wait"
+          className="w-12 h-12 flex items-center justify-center rounded-full text-[#111111] transition-[transform,opacity] duration-150 [transition-timing-function:var(--ease-nike-snap)] nike-motion-safe focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] active:scale-95 active:opacity-50 disabled:opacity-50 disabled:cursor-wait"
         >
           <svg
             width="21"
@@ -95,7 +101,7 @@ export function TopNav({
           aria-disabled={disabled}
           onClick={onBagClick}
           aria-label={`Shopping bag, ${bagCount} ${bagCount === 1 ? "item" : "items"}`}
-          className="relative w-12 h-12 flex items-center justify-center rounded-full text-[#111111] transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] active:opacity-50 disabled:opacity-50 disabled:cursor-wait"
+          className="relative w-12 h-12 flex items-center justify-center rounded-full text-[#111111] transition-[transform,opacity] duration-150 [transition-timing-function:var(--ease-nike-snap)] nike-motion-safe focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] active:scale-95 active:opacity-50 disabled:opacity-50 disabled:cursor-wait"
         >
           <svg
             width="21"
@@ -113,8 +119,9 @@ export function TopNav({
           </svg>
           {bagCount > 0 && (
             <span
+              key={bagCount}
               data-testid="bag-badge"
-              className="absolute top-1.5 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#111111] text-[#FFFFFF] text-[13px] font-semibold leading-none flex items-center justify-center tabular-nums"
+              className="nike-bag-bump absolute top-1.5 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#111111] text-[#FFFFFF] text-[13px] font-semibold leading-none flex items-center justify-center tabular-nums"
             >
               {bagCount}
             </span>

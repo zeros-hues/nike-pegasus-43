@@ -14,6 +14,11 @@
   --color-success: #007d48;
   --color-info: #1151ff;
   --color-low-stock: #b45309;
+
+  /* Nike athletic motion tokens */
+  --ease-nike-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-nike-snap: cubic-bezier(0.2, 0, 0, 1);
+  --ease-nike-shake: cubic-bezier(0.36, 0.07, 0.19, 0.97);
 }
 
 @theme inline {
@@ -72,11 +77,154 @@ body {
   animation: skeleton-breathe 1.8s ease-in-out infinite;
 }
 
+@keyframes nike-heart-pulse {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.16);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes nike-bag-bump {
+  0% {
+    transform: scale(0.84);
+  }
+  45% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes nike-status-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes nike-soldout-nudge {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(0.96);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes nike-shake-x {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes nike-fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes nike-sheet-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes nike-reviews-focus {
+  0% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.nike-heart-pulse {
+  animation: nike-heart-pulse 240ms var(--ease-nike-out) both;
+}
+
+.nike-bag-bump {
+  animation: nike-bag-bump 240ms var(--ease-nike-out) both;
+}
+
+.nike-status-enter {
+  animation: nike-status-enter 180ms var(--ease-nike-out) both;
+}
+
+.nike-soldout-nudge {
+  animation: nike-soldout-nudge 180ms var(--ease-nike-snap) both;
+}
+
+.nike-shake-x {
+  animation: nike-shake-x 280ms var(--ease-nike-shake) both;
+}
+
+.nike-fade-in {
+  animation: nike-fade-in 220ms var(--ease-nike-out) both;
+}
+
+.nike-sheet-enter {
+  animation: nike-sheet-enter 260ms var(--ease-nike-out) both;
+}
+
+.nike-reviews-focus {
+  animation: nike-reviews-focus 600ms var(--ease-nike-out) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .skeleton-pulse {
-    animation: none;
+
+  .skeleton-pulse,
+  .nike-heart-pulse,
+  .nike-bag-bump,
+  .nike-status-enter,
+  .nike-soldout-nudge,
+  .nike-shake-x,
+  .nike-fade-in,
+  .nike-sheet-enter,
+  .nike-reviews-focus {
+    animation: none !important;
+  }
+
+  .nike-motion-safe {
+    transition-duration: 0.01ms !important;
   }
 }

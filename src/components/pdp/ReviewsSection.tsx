@@ -8,11 +8,13 @@ import {
 } from "@/data/pegasus43";
 
 interface ReviewsSectionProps {
+  reviewsPulseNonce?: number;
   disabled?: boolean;
   onReadAllReviews: () => void;
 }
 
 export function ReviewsSection({
+  reviewsPulseNonce = 0,
   disabled = false,
   onReadAllReviews,
 }: ReviewsSectionProps) {
@@ -22,8 +24,15 @@ export function ReviewsSection({
     <section
       id="reviews-section"
       aria-labelledby="reviews-heading"
-      className="w-full px-4 pt-7 pb-8 bg-[#FFFFFF] border-t border-[#E5E5E5]"
+      className="relative w-full px-4 pt-7 pb-8 bg-[#FFFFFF] border-t border-[#E5E5E5]"
     >
+      {reviewsPulseNonce > 0 && (
+        <span
+          key={reviewsPulseNonce}
+          aria-hidden="true"
+          className="nike-reviews-focus pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-[#111111]"
+        />
+      )}
       {/* Header Row */}
       <div className="flex items-center justify-between mb-5">
         <h2
@@ -165,7 +174,7 @@ export function ReviewsSection({
         disabled={disabled}
         aria-disabled={disabled}
         onClick={onReadAllReviews}
-        className="h-[48px] w-full rounded-full bg-[#F5F5F5] border border-[#CACACB] text-[#111111] text-[15px] leading-[20px] font-medium flex items-center justify-center transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] active:opacity-60 disabled:opacity-50 disabled:cursor-wait"
+        className="h-[48px] w-full rounded-full bg-[#F5F5F5] border border-[#CACACB] text-[#111111] text-[15px] leading-[20px] font-medium flex items-center justify-center transition-[transform,background-color,opacity] duration-150 [transition-timing-function:var(--ease-nike-snap)] nike-motion-safe hover:bg-[#EAEAEA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] active:scale-[0.985] active:opacity-70 disabled:opacity-50 disabled:cursor-wait"
       >
         Read All Reviews
       </button>

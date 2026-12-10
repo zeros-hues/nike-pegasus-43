@@ -52,7 +52,7 @@ export function ProductHeader({
         aria-disabled={disabled}
         onClick={onRatingClick}
         aria-label={`Rated ${ratingAverage} out of 5 from ${reviewCount} reviews. Jump to customer reviews`}
-        className="mt-1.5 h-[36px] inline-flex items-center gap-2 text-[14px] leading-[20px] font-medium text-[#707072] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] active:opacity-60 disabled:cursor-wait"
+        className="mt-1.5 h-[36px] inline-flex items-center gap-2 text-[14px] leading-[20px] font-medium text-[#707072] transition-[transform,opacity] duration-150 [transition-timing-function:var(--ease-nike-snap)] nike-motion-safe focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] active:scale-[0.98] active:opacity-60 disabled:cursor-wait"
       >
         <span className="inline-flex items-center gap-0.5" aria-hidden="true">
           {[0, 1, 2, 3, 4].map((starIdx) => (

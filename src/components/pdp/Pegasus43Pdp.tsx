@@ -18,22 +18,28 @@ import {
 } from "./SizeSelector";
 import { TechSpecs } from "./TechSpecs";
 import { ReviewsSection } from "./ReviewsSection";
-import { StickyActionBar } from "./StickyActionBar";
+import { StickyActionBar, type StickyCtaMode } from "./StickyActionBar";
 import { PdpSheets, type ActiveSheet, type BagItem } from "./PdpSheets";
 import { PdpSkeleton } from "./PdpSkeleton";
 
 export function Pegasus43Pdp() {
   const [isReady, setIsReady] = useState(false);
   const [showSkeletonPreview, setShowSkeletonPreview] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [activeVariantId, setActiveVariantId] = useState<string>(
     COLORWAY_VARIANTS[0].id
   );
   const [sizeUnit, setSizeUnit] = useState<SizeUnit>("US");
   const [selectedSku, setSelectedSku] = useState<ShoeSizeSku | null>(null);
+  const [selectedSoldOutSku, setSelectedSoldOutSku] =
+    useState<ShoeSizeSku | null>(null);
   const [validationError, setValidationError] = useState(false);
+  const [validationShakeNonce, setValidationShakeNonce] = useState(0);
+  const [reviewsPulseNonce, setReviewsPulseNonce] = useState(0);
   const [isWishlisted, setIsWishlisted] = useState(false);
   const [bagItems, setBagItems] = useState<BagItem[]>([]);
   const [addedFeedback, setAddedFeedback] = useState(false);
+  const [notifyFeedback, setNotifyFeedback] = useState(false);
   const [activeSheet, setActiveSheet] = useState<ActiveSheet>("none");
 
   const feedbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -46,7 +52,27 @@ export function Pegasus43Pdp() {
     }
     setIsReady(true);
 
+    let rafId = 0;
+    const updateScrollState = () => {
+      rafId = 0;
+      const nextScrolled = window.scrollY > 12;
+      setIsScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
+    };
+
+    const handleScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateScrollState);
+      }
+    };
+
+    updateScrollState();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
     return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+      }
       if (feedbackTimerRef.current) {
         clearTimeout(feedbackTimerRef.current);
       }
@@ -63,11 +89,28 @@ export function Pegasus43Pdp() {
 
   const bagCount = bagItems.reduce((sum, item) => sum + item.quantity, 0);
 
+  const getScrollBehavior = (): ScrollBehavior =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth";
+
   const scrollToElement = (id: string) => {
     const target = document.getElementById(id);
     if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      target.scrollIntoView({ behavior: getScrollBehavior(), block: "start" });
+      if (id === "reviews-section") {
+        setReviewsPulseNonce((prev) => prev + 1);
+      }
     }
+  };
+
+  const scheduleFeedbackReset = (setter: (value: boolean) => void) => {
+    if (feedbackTimerRef.current) {
+      clearTimeout(feedbackTimerRef.current);
+    }
+    feedbackTimerRef.current = setTimeout(() => {
+      setter(false);
+    }, 1800);
   };
 
   const handleSelectVariant = (variant: ColorwayVariant) => {
@@ -75,6 +118,8 @@ export function Pegasus43Pdp() {
     setActiveVariantId(variant.id);
     setValidationError(false);
     setAddedFeedback(false);
+    setNotifyFeedback(false);
+    setSelectedSoldOutSku(null);
 
     if (selectedSku) {
       const matchingSku = variant.skus.find(
@@ -90,17 +135,38 @@ export function Pegasus43Pdp() {
 
   const handleSelectSku = (sku: ShoeSizeSku) => {
     if (sku.stock_status === "sold_out") return;
+    setSelectedSoldOutSku(null);
     setSelectedSku(sku);
     setValidationError(false);
     setAddedFeedback(false);
+    setNotifyFeedback(false);
+  };
+
+  const handleSelectSoldOutSku = (sku: ShoeSizeSku) => {
+    if (sku.stock_status !== "sold_out") return;
+    setSelectedSku(null);
+    setSelectedSoldOutSku(sku);
+    setValidationError(false);
+    setAddedFeedback(false);
+    setNotifyFeedback(false);
   };
 
   const handlePrimaryAction = () => {
+    if (selectedSoldOutSku) {
+      setNotifyFeedback(true);
+      scheduleFeedbackReset(setNotifyFeedback);
+      return;
+    }
+
     if (!selectedSku) {
       setValidationError(true);
+      setValidationShakeNonce((prev) => prev + 1);
       const sizeEl = document.getElementById("size-selector");
       if (sizeEl) {
-        sizeEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        sizeEl.scrollIntoView({
+          behavior: getScrollBehavior(),
+          block: "center",
+        });
       }
       return;
     }
@@ -126,13 +192,15 @@ export function Pegasus43Pdp() {
     });
 
     setAddedFeedback(true);
-    if (feedbackTimerRef.current) {
-      clearTimeout(feedbackTimerRef.current);
-    }
-    feedbackTimerRef.current = setTimeout(() => {
-      setAddedFeedback(false);
-    }, 1800);
+    scheduleFeedbackReset(setAddedFeedback);
   };
+
+  const ctaMode: StickyCtaMode = (() => {
+    if (notifyFeedback) return "notified";
+    if (selectedSoldOutSku) return "notify";
+    if (addedFeedback) return "added";
+    return "add";
+  })();
 
   return (
     <div
@@ -150,10 +218,10 @@ export function Pegasus43Pdp() {
       {/* Section 0: Top Navigation Bar (56px) */}
       <TopNav
         bagCount={bagCount}
+        isScrolled={isScrolled}
         disabled={!isReady}
         onBackClick={() => scrollToElement("top")}
         onSearchClick={() => setActiveSheet("search")}
-        onBagClick={() => setActiveSheet("bag")}
       />
 
       <main className="pb-[84px]">
@@ -188,10 +256,13 @@ export function Pegasus43Pdp() {
           skus={activeVariant.skus}
           sizeUnit={sizeUnit}
           selectedSku={selectedSku}
+          selectedSoldOutSku={selectedSoldOutSku}
           validationError={validationError}
+          validationShakeNonce={validationShakeNonce}
           disabled={!isReady}
           onChangeUnit={setSizeUnit}
           onSelectSku={handleSelectSku}
+          onSelectSoldOutSku={handleSelectSoldOutSku}
           onOpenSizeGuide={() => setActiveSheet("size-guide")}
         />
 
@@ -204,6 +275,7 @@ export function Pegasus43Pdp() {
 
         {/* Section 5: Customer Reviews & Fit Scale */}
         <ReviewsSection
+          reviewsPulseNonce={reviewsPulseNonce}
           disabled={!isReady}
           onReadAllReviews={() => setActiveSheet("reviews")}
         />
@@ -211,8 +283,9 @@ export function Pegasus43Pdp() {
 
       {/* Section 6: Sticky Bottom Action Bar (76px) */}
       <StickyActionBar
-        isAddedFeedback={addedFeedback}
+        ctaMode={ctaMode}
         isWishlisted={isWishlisted}
+        isScrolled={isScrolled}
         disabled={!isReady}
         onToggleWishlist={() => setIsWishlisted((prev) => !prev)}
         onActionClick={handlePrimaryAction}

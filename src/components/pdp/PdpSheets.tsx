@@ -67,7 +67,7 @@ export function PdpSheets({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-center bg-[#111111]/45"
+      className="nike-fade-in fixed inset-0 z-50 flex justify-center bg-[#111111]/45"
       role="dialog"
       aria-modal="true"
       aria-labelledby="pdp-sheet-title"
@@ -77,7 +77,7 @@ export function PdpSheets({
         className="w-full max-w-[375px] h-full flex flex-col justify-end"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="w-full max-h-[82dvh] bg-[#FFFFFF] border-t border-[#CACACB] rounded-none flex flex-col">
+        <div className="nike-sheet-enter w-full max-h-[82dvh] bg-[#FFFFFF] border-t border-[#CACACB] rounded-none flex flex-col">
           {/* Sheet Header */}
           <div className="h-[56px] px-4 border-b border-[#E5E5E5] flex items-center justify-between shrink-0">
             <h2

@@ -136,14 +136,14 @@ export function ColorVariantSelector({
                   onSelectVariant(variant);
                 }
               }}
-              className={`relative w-[32px] h-[32px] rounded-full p-[2px] flex items-center justify-center shrink-0 transition-colors before:content-[''] before:absolute before:-inset-[6px] before:rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] ${
+              className={`relative w-[32px] h-[32px] rounded-full p-[2px] flex items-center justify-center shrink-0 transition-[transform,border-color,opacity] duration-150 [transition-timing-function:var(--ease-nike-snap)] nike-motion-safe before:content-[''] before:absolute before:-inset-[6px] before:rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] ${
                 isSelected
                   ? "border-[1.5px] border-[#111111]"
                   : "border border-[#E5E5E5] hover:border-[#CACACB]"
               } ${
                 isUnavailable
                   ? "opacity-45 cursor-not-allowed"
-                  : "cursor-pointer"
+                  : "cursor-pointer active:scale-95"
               }`}
             >
               <CircularColorSwatch

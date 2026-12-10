@@ -94,7 +94,7 @@ export function TechSpecs({
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   aria-hidden="true"
-                  className={`transition-transform duration-200 ${
+                  className={`transition-transform duration-[240ms] [transition-timing-function:var(--ease-nike-out)] nike-motion-safe ${
                     isOpen ? "rotate-180" : "rotate-0"
                   }`}
                 >
@@ -102,16 +102,29 @@ export function TechSpecs({
                 </svg>
               </button>
 
-              {isOpen && (
+              <div
+                id={panelId}
+                role="region"
+                aria-labelledby={buttonId}
+                aria-hidden={!isOpen}
+                className={`grid transition-[grid-template-rows,opacity] duration-[240ms] [transition-timing-function:var(--ease-nike-out)] nike-motion-safe ${
+                  isOpen
+                    ? "grid-rows-[1fr] opacity-100"
+                    : "grid-rows-[0fr] opacity-0 pointer-events-none"
+                }`}
+              >
                 <div
-                  id={panelId}
-                  role="region"
-                  aria-labelledby={buttonId}
-                  className="pb-5 text-[14px] leading-[21px] text-[#39393B]"
+                  className={`overflow-hidden ${isOpen ? "visible" : "invisible"}`}
                 >
-                  {item.body}
+                  <div
+                    className={`pb-5 text-[14px] leading-[21px] text-[#39393B] transition-transform duration-[240ms] [transition-timing-function:var(--ease-nike-out)] nike-motion-safe ${
+                      isOpen ? "translate-y-0" : "-translate-y-1"
+                    }`}
+                  >
+                    {item.body}
+                  </div>
                 </div>
-              )}
+              </div>
             </div>
           );
         })}
