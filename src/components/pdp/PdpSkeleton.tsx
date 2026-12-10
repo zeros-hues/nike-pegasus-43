@@ -1,5 +1,13 @@
 import React from "react";
 import { COMMON_FACTORS, KEY_SPECS, PEGASUS_43_SKUS } from "@/data/pegasus43";
+import {
+  NikeBackIcon,
+  NikeBagIcon,
+  NikeChevronIcon,
+  NikeHeartIcon,
+  NikeMenuIcon,
+  NikeSearchIcon,
+} from "./NikeIcons";
 
 export function PdpSkeleton() {
   return (
@@ -16,40 +24,30 @@ export function PdpSkeleton() {
       {/* Section 0: Static Top Navigation Chrome (disabled while loading) */}
       <header
         aria-label="Primary navigation"
-        className="sticky top-0 z-30 h-[56px] w-full bg-[#FFFFFF] shadow-[inset_0_-1px_0_#E5E5E5] relative flex items-center justify-between px-1"
+        className="sticky top-0 z-30 h-[56px] w-full bg-[#FFFFFF] shadow-[inset_0_-1px_0_#E5E5E5] flex items-center justify-between px-1"
       >
         <button
           type="button"
           disabled
           aria-disabled="true"
           aria-label="Back to Running Shoes"
-          className="w-12 h-12 flex items-center justify-center rounded-full text-[#9E9EA0] cursor-wait"
+          className="w-12 h-12 shrink-0 flex items-center justify-center rounded-full text-[#9E9EA0] cursor-wait"
         >
-          <svg
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.75"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M15 18l-6-6 6-6" />
-          </svg>
+          <NikeBackIcon />
         </button>
 
-        <span
-          aria-hidden="true"
-          className="absolute left-1/2 -translate-x-1/2 h-12 px-3 flex items-center justify-center text-[#111111]"
-        >
-          <svg width="56" height="20" viewBox="0 0 100 36" fill="currentColor">
-            <path d="M98.5 1.8L27.2 31.9c-5.8 2.4-10.7 3.6-14.6 3.6-4.7 0-8.1-1.6-10.1-4.8-1.9-3-1.8-7.4.3-13.1C4.5 13 7.7 8.1 12.4 2.7c-2.6 5.2-3.3 9.4-2 12.6 1.2 3.1 4.2 4.6 8.9 4.6 2.8 0 6.3-.6 10.6-1.9L98.5 1.8z" />
-          </svg>
-        </span>
+        <div className="flex-1 flex items-center justify-center min-w-0">
+          <span
+            aria-hidden="true"
+            className="h-12 px-2 flex items-center justify-center text-[#111111]"
+          >
+            <svg width="52" height="19" viewBox="0 0 100 36" fill="currentColor">
+              <path d="M98.5 1.8L27.2 31.9c-5.8 2.4-10.7 3.6-14.6 3.6-4.7 0-8.1-1.6-10.1-4.8-1.9-3-1.8-7.4.3-13.1C4.5 13 7.7 8.1 12.4 2.7c-2.6 5.2-3.3 9.4-2 12.6 1.2 3.1 4.2 4.6 8.9 4.6 2.8 0 6.3-.6 10.6-1.9L98.5 1.8z" />
+            </svg>
+          </span>
+        </div>
 
-        <div className="flex items-center">
+        <div className="flex items-center shrink-0">
           <button
             type="button"
             disabled
@@ -57,20 +55,7 @@ export function PdpSkeleton() {
             aria-label="Search product details"
             className="w-12 h-12 flex items-center justify-center rounded-full text-[#9E9EA0] cursor-wait"
           >
-            <svg
-              width="21"
-              height="21"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.75"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <circle cx="11" cy="11" r="7" />
-              <path d="M21 21l-4.35-4.35" />
-            </svg>
+            <NikeSearchIcon />
           </button>
 
           <button
@@ -80,25 +65,22 @@ export function PdpSkeleton() {
             aria-label="Shopping bag"
             className="w-12 h-12 flex items-center justify-center rounded-full text-[#9E9EA0] cursor-wait"
           >
-            <svg
-              width="21"
-              height="21"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.75"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M6 7h12l1 13H5L6 7z" />
-              <path d="M9 7a3 3 0 0 1 6 0" />
-            </svg>
+            <NikeBagIcon />
+          </button>
+
+          <button
+            type="button"
+            disabled
+            aria-disabled="true"
+            aria-label="Open section menu"
+            className="w-12 h-12 flex items-center justify-center rounded-full text-[#9E9EA0] cursor-wait"
+          >
+            <NikeMenuIcon />
           </button>
         </div>
       </header>
 
-      <main className="pb-[84px]">
+      <main className="pb-[104px]">
         {/* Section 1: Exact 1:1 Studio Hero Skeleton (No icons, flat #F6F6F6 + 4px track) */}
         <section
           aria-label="Loading product gallery"
@@ -301,31 +283,41 @@ export function PdpSkeleton() {
             Performance Details
           </h2>
 
-          <div className="mt-3 space-y-2" aria-hidden="true">
+          <div className="mt-3 h-[110px] flex flex-col justify-between py-[4px]" aria-hidden="true">
             <div className="h-[14px] w-full bg-[#EFEFEF] skeleton-pulse" />
-            <div className="h-[14px] w-[94%] bg-[#EFEFEF] skeleton-pulse" />
-            <div className="h-[14px] w-[62%] bg-[#EFEFEF] skeleton-pulse" />
+            <div className="h-[14px] w-[96%] bg-[#EFEFEF] skeleton-pulse" />
+            <div className="h-[14px] w-[92%] bg-[#EFEFEF] skeleton-pulse" />
+            <div className="h-[14px] w-[95%] bg-[#EFEFEF] skeleton-pulse" />
+            <div className="h-[14px] w-[54%] bg-[#EFEFEF] skeleton-pulse" />
           </div>
 
           <div className="mt-5 grid grid-cols-2 gap-2.5">
-            {KEY_SPECS.map((spec) => (
+            {KEY_SPECS.map((spec, idx) => (
               <div
                 key={spec.label}
-                className="bg-[#F5F5F5] px-3.5 py-3 rounded-none flex flex-col justify-center"
+                className={`bg-[#F5F5F5] px-3.5 py-3 rounded-none flex flex-col justify-center ${
+                  idx >= 2 ? "min-h-[84px]" : "min-h-[64px]"
+                }`}
               >
                 <span className="text-[13px] leading-[18px] font-normal text-[#4B4B4D]">
                   {spec.label}
                 </span>
-                <span
-                  aria-hidden="true"
-                  className="mt-1.5 h-[14px] w-[58%] bg-[#DFDFE1] skeleton-pulse"
-                />
+                <div className="mt-0.5 flex flex-col gap-1.5" aria-hidden="true">
+                  <span className="h-[14px] w-[68%] bg-[#DFDFE1] skeleton-pulse" />
+                  {idx === 2 && (
+                    <span className="h-[14px] w-[42%] bg-[#DFDFE1] skeleton-pulse" />
+                  )}
+                </div>
               </div>
             ))}
           </div>
 
-          <div className="mt-4 py-1" aria-hidden="true">
-            <div className="h-[13px] w-[68%] bg-[#EFEFEF] skeleton-pulse" />
+          <div
+            className="mt-4 py-1 h-[44px] flex flex-col justify-between"
+            aria-hidden="true"
+          >
+            <div className="h-[13px] w-[86%] bg-[#EFEFEF] skeleton-pulse" />
+            <div className="h-[13px] w-[28%] bg-[#EFEFEF] skeleton-pulse" />
           </div>
 
           <div className="mt-4 border-t border-[#CACACB]">
@@ -338,19 +330,63 @@ export function PdpSkeleton() {
                   className="min-h-[56px] w-full flex items-center justify-between text-left text-[16px] leading-[22px] font-medium text-[#707072] cursor-wait"
                 >
                   <span>{title}</span>
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.75"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M6 9l6 6 6-6" />
-                  </svg>
+                  <NikeChevronIcon />
+                </button>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Delivery Check & Purchase Trust Skeleton (248px locked block + 2x56px accordions) */}
+        <section
+          aria-label="Loading delivery options and purchase policies"
+          className="w-full px-4 pb-5 bg-[#FFFFFF] border-t border-[#E5E5E5]"
+        >
+          <div className="h-[248px] pt-4 pb-0.5 flex flex-col">
+            <div className="h-[22px] flex items-center" aria-hidden="true">
+              <div className="h-[15px] w-[144px] bg-[#EFEFEF] skeleton-pulse" />
+            </div>
+            <div
+              className="mt-0.5 h-[20px] flex items-center"
+              aria-hidden="true"
+            >
+              <div className="h-[13px] w-[78%] bg-[#F5F5F5] skeleton-pulse" />
+            </div>
+
+            <div
+              aria-hidden="true"
+              className="mt-2.5 h-[48px] w-full rounded-[8px] bg-[#F5F5F5] skeleton-pulse"
+            />
+
+            <div className="mt-1 h-[24px]" aria-hidden="true" />
+
+            <div className="mt-1 flex flex-col" aria-hidden="true">
+              {[0, 1].map((row) => (
+                <div
+                  key={row}
+                  className="h-[48px] flex items-center justify-between gap-2"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-[20px] h-[20px] bg-[#F5F5F5] skeleton-pulse" />
+                    <div className="h-[20px] w-[184px] bg-[#F5F5F5] skeleton-pulse" />
+                  </div>
+                  <div className="h-[20px] w-[68px] bg-[#F5F5F5] skeleton-pulse" />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-1 border-t border-[#CACACB]">
+            {["Vendor Details", "Return And Exchange Policy"].map((title) => (
+              <div key={title} className="border-b border-[#CACACB]">
+                <button
+                  type="button"
+                  disabled
+                  aria-disabled="true"
+                  className="min-h-[56px] w-full flex items-center justify-between text-left text-[16px] leading-[22px] font-medium text-[#707072] cursor-wait"
+                >
+                  <span>{title}</span>
+                  <NikeChevronIcon />
                 </button>
               </div>
             ))}
@@ -413,10 +449,9 @@ export function PdpSkeleton() {
                 <span className="text-[13px] leading-[18px] text-[#4B4B4D]">
                   {item.factor}
                 </span>
-                <span
-                  aria-hidden="true"
-                  className="mt-1.5 h-[14px] w-[54%] bg-[#DFDFE1] skeleton-pulse"
-                />
+                <div className="mt-0.5 h-[20px] flex items-center" aria-hidden="true">
+                  <span className="h-[14px] w-[54%] bg-[#DFDFE1] skeleton-pulse" />
+                </div>
               </div>
             ))}
           </div>
@@ -425,15 +460,20 @@ export function PdpSkeleton() {
             {[0, 1].map((card) => (
               <div
                 key={card}
-                className="border border-[#E5E5E5] rounded-none bg-[#FFFFFF] p-4 space-y-2.5"
+                className="min-h-[149px] border border-[#E5E5E5] rounded-none bg-[#FFFFFF] p-4"
               >
-                <div className="flex items-center justify-between">
+                <div className="h-[20px] flex items-center justify-between">
                   <div className="h-[14px] w-[110px] bg-[#E5E5E5] skeleton-pulse" />
                   <div className="h-[13px] w-[72px] bg-[#EFEFEF] skeleton-pulse" />
                 </div>
-                <div className="h-[13px] w-[60%] bg-[#EFEFEF] skeleton-pulse" />
-                <div className="h-[14px] w-full bg-[#EFEFEF] skeleton-pulse" />
-                <div className="h-[14px] w-[78%] bg-[#EFEFEF] skeleton-pulse" />
+                <div className="mt-1 h-[18px] flex items-center">
+                  <div className="h-[13px] w-[60%] bg-[#EFEFEF] skeleton-pulse" />
+                </div>
+                <div className="mt-2.5 flex flex-col gap-[7px] py-[3px]">
+                  <div className="h-[14px] w-full bg-[#EFEFEF] skeleton-pulse" />
+                  <div className="h-[14px] w-[94%] bg-[#EFEFEF] skeleton-pulse" />
+                  <div className="h-[14px] w-[68%] bg-[#EFEFEF] skeleton-pulse" />
+                </div>
               </div>
             ))}
           </div>
@@ -447,6 +487,53 @@ export function PdpSkeleton() {
             Read All Reviews
           </button>
         </section>
+
+        {/* Section 6 & 7: Locked 380px Carousel Skeletons (2 flat #F5F5F5 192x300 cards each) */}
+        {[
+          { id: "skeleton-more-running", title: "More From Road Running" },
+          { id: "skeleton-recently-viewed", title: "Recently Viewed" },
+        ].map((carousel) => (
+          <section
+            key={carousel.id}
+            aria-label={`Loading ${carousel.title}`}
+            className="w-full h-[380px] bg-[#FFFFFF] border-t border-[#E5E5E5] overflow-hidden"
+          >
+            <div className="h-[56px] px-4 pt-5 pb-3 flex items-center">
+              <div
+                aria-hidden="true"
+                className="h-[20px] w-[196px] bg-[#F5F5F5] skeleton-pulse"
+              />
+            </div>
+
+            <div
+              aria-hidden="true"
+              className="h-[324px] pb-6 flex items-start gap-[12px] px-4 overflow-hidden"
+            >
+              {[0, 1].map((card) => (
+                <div
+                  key={card}
+                  className="w-[192px] h-[300px] shrink-0 flex flex-col"
+                >
+                  <div className="w-[192px] h-[192px] bg-[#F5F5F5] skeleton-pulse" />
+                  <div className="h-[108px] pt-2.5 flex flex-col justify-start">
+                    <div className="h-[16px] flex items-center">
+                      <div className="h-[11px] w-[46px] bg-[#F5F5F5] skeleton-pulse" />
+                    </div>
+                    <div className="h-[20px] flex items-center">
+                      <div className="h-[14px] w-[142px] bg-[#F5F5F5] skeleton-pulse" />
+                    </div>
+                    <div className="mt-0.5 h-[18px] flex items-center">
+                      <div className="h-[13px] w-[118px] bg-[#F5F5F5] skeleton-pulse" />
+                    </div>
+                    <div className="mt-1.5 h-[18px] flex items-center">
+                      <div className="h-[14px] w-[68px] bg-[#F5F5F5] skeleton-pulse" />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        ))}
       </main>
 
       {/* Section 6: Disabled Sticky Bottom Action Bar */}
@@ -461,19 +548,7 @@ export function PdpSkeleton() {
           aria-label="Favourite unavailable while loading"
           className="w-[52px] h-[52px] shrink-0 rounded-full border border-[#E5E5E5] bg-[#F5F5F5] text-[#9E9EA0] flex items-center justify-center cursor-wait"
         >
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.75"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-          </svg>
+          <NikeHeartIcon className="w-[20px] h-[20px] opacity-40" />
         </button>
 
         <button

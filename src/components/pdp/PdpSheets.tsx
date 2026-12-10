@@ -7,8 +7,17 @@ import {
   VERIFIED_REVIEWS,
   type ShoeSizeSku,
 } from "@/data/pegasus43";
+import { NikeChevronIcon, NikeCloseIcon } from "./NikeIcons";
 
-export type ActiveSheet = "none" | "size-guide" | "reviews" | "search" | "bag";
+export type ActiveSheet =
+  | "none"
+  | "size-guide"
+  | "reviews"
+  | "search"
+  | "bag"
+  | "return-policy"
+  | "delivery-info"
+  | "menu";
 
 export interface BagItem {
   sku: ShoeSizeSku;
@@ -89,27 +98,19 @@ export function PdpSheets({
                 `Verified Reviews (${PRODUCT_META.reviewCount})`}
               {activeSheet === "search" && "Search Pegasus 43"}
               {activeSheet === "bag" && "Bag"}
+              {activeSheet === "return-policy" &&
+                "14-Day Return & Size Exchange"}
+              {activeSheet === "delivery-info" && "Free Delivery Information"}
+              {activeSheet === "menu" && "Navigate Pegasus 43"}
             </h2>
             <button
               ref={closeButtonRef}
               type="button"
               onClick={onClose}
               aria-label="Close panel"
-              className="w-12 h-12 -mr-2 flex items-center justify-center rounded-full text-[#111111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] active:opacity-50"
+              className="w-12 h-12 -mr-2 flex items-center justify-center rounded-full text-[#111111] transition-[transform,opacity] duration-150 [transition-timing-function:var(--ease-nike-snap)] nike-motion-safe focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] active:scale-95 active:opacity-50"
             >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.75"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M18 6L6 18M6 6l12 12" />
-              </svg>
+              <NikeCloseIcon />
             </button>
           </div>
 
@@ -235,6 +236,60 @@ export function PdpSheets({
                   </div>
                 )}
               </div>
+            )}
+
+            {activeSheet === "return-policy" && (
+              <div className="space-y-3 text-[14px] leading-[21px] text-[#39393B]">
+                <p>
+                  Shoppers receive complimentary 14-day return pickup and size
+                  exchanges on unworn items with original packaging and tags
+                  attached.
+                </p>
+                <p>
+                  Nike Members also enjoy complimentary 60-day wear-test returns
+                  across road-tested running footwear.
+                </p>
+              </div>
+            )}
+
+            {activeSheet === "delivery-info" && (
+              <div className="space-y-3 text-[14px] leading-[21px] text-[#39393B]">
+                <p>
+                  Standard delivery is free on all Nike Pegasus 43 orders.
+                  Orders dispatch within 24 hours from fulfillment hubs.
+                </p>
+                <p>
+                  Enter your 6-digit pincode in the delivery checker to view the
+                  exact carrier delivery window for your area.
+                </p>
+              </div>
+            )}
+
+            {activeSheet === "menu" && (
+              <nav aria-label="Quick section jump" className="flex flex-col divide-y divide-[#E5E5E5]">
+                {[
+                  { label: "Product Gallery", target: "top" },
+                  { label: "Select Size & Stock", target: "size-selector" },
+                  { label: "Performance Details", target: "tech-specs" },
+                  { label: "Delivery & Returns", target: "delivery-trust" },
+                  { label: "Runner Reviews", target: "reviews-section" },
+                  { label: "More From Road Running", target: "more-road-running" },
+                  { label: "Recently Viewed", target: "recently-viewed" },
+                ].map((entry) => (
+                  <button
+                    key={entry.target}
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      onJumpToSection(entry.target);
+                    }}
+                    className="min-h-[48px] w-full flex items-center justify-between text-left text-[15px] font-medium text-[#111111] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] active:opacity-60"
+                  >
+                    <span>{entry.label}</span>
+                    <NikeChevronIcon className="w-[18px] h-[18px] -rotate-90 text-[#707072]" />
+                  </button>
+                ))}
+              </nav>
             )}
           </div>
         </div>

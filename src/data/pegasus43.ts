@@ -58,6 +58,17 @@ export interface RunnerReview {
   comment: string;
 }
 
+export interface CarouselShoeItem {
+  id: string;
+  name: string;
+  subtitle: string;
+  imageSrc: string;
+  tag?: string;
+  priceFormatted: string;
+  compareAtPriceFormatted?: string;
+  discountText?: string;
+}
+
 export const PEGASUS_43_SKUS: ShoeSizeSku[] = [...(rawSizes as ShoeSizeSku[])].sort(
   (a, b) => a.display_order - b.display_order
 );
@@ -175,6 +186,93 @@ export const COMMON_FACTORS: CommonFactorItem[] = [
   { factor: "Color", sentiment: "Accurate" },
   { factor: "Cushioning", sentiment: "Responsive" },
   { factor: "Breathability", sentiment: "High" },
+];
+
+export const POLICY_ACCORDIONS = [
+  {
+    id: "vendor-details",
+    title: "Vendor Details",
+    body: "Manufactured and imported by Nike Global Trading B.V. Official Nike India fulfillment partner dispatches sealed, serialized pairs with full manufacturer warranty.",
+  },
+  {
+    id: "return-exchange-policy",
+    title: "Return And Exchange Policy",
+    body: "Unworn items in original packaging are eligible for complimentary 14-day return pickup or one-click size exchange. Nike Members receive extended 60-day wear-test return coverage.",
+  },
+] as const;
+
+export const MORE_ROAD_RUNNING_ITEMS: CarouselShoeItem[] = [
+  {
+    id: "pegasus-plus",
+    name: "Nike Pegasus Plus",
+    subtitle: "Men's Road Running Shoes",
+    imageSrc: "/images/cross-sell/pegasus-plus.jpg",
+    tag: "Just In",
+    priceFormatted: "$180.00",
+  },
+  {
+    id: "vomero-18",
+    name: "Nike Vomero 18",
+    subtitle: "Men's Road Running Shoes",
+    imageSrc: "/images/cross-sell/vomero-18.jpg",
+    priceFormatted: "$144.00",
+    compareAtPriceFormatted: "$160.00",
+    discountText: "10% off",
+  },
+  {
+    id: "structure-26",
+    name: "Nike Structure 26",
+    subtitle: "Supportive Road Running Shoes",
+    imageSrc: "/images/cross-sell/structure-26.jpg",
+    tag: "Just In",
+    priceFormatted: "$140.00",
+  },
+  {
+    id: "winflo-11",
+    name: "Nike Winflo 11",
+    subtitle: "Road Running Shoes",
+    imageSrc: "/images/cross-sell/winflo-11.jpg",
+    priceFormatted: "$92.00",
+    compareAtPriceFormatted: "$110.00",
+    discountText: "16% off",
+  },
+];
+
+export const RECENTLY_VIEWED_ITEMS: CarouselShoeItem[] = [
+  {
+    id: "pegasus-trail-5",
+    name: "Nike Pegasus Trail 5",
+    subtitle: "Men's Trail Running Shoes",
+    imageSrc: "/images/cross-sell/pegasus-trail-5.jpg",
+    tag: "Just In",
+    priceFormatted: "$150.00",
+  },
+  {
+    id: "infinity-rn-4",
+    name: "Nike InfinityRN 4",
+    subtitle: "Men's Road Running Shoes",
+    imageSrc: "/images/cross-sell/infinity-rn-4.jpg",
+    priceFormatted: "$136.00",
+    compareAtPriceFormatted: "$160.00",
+    discountText: "15% off",
+  },
+  {
+    id: "vaporfly-3",
+    name: "Nike Vaporfly 3",
+    subtitle: "Men's Road Racing Shoes",
+    imageSrc: "/images/cross-sell/vaporfly-3.jpg",
+    tag: "Just In",
+    priceFormatted: "$260.00",
+  },
+  {
+    id: "pegasus-41",
+    name: "Nike Pegasus 41",
+    subtitle: "Road Running Shoes",
+    imageSrc: "/images/pegasus-43/white-blue-crimson-lateral.jpg",
+    priceFormatted: "$119.00",
+    compareAtPriceFormatted: "$140.00",
+    discountText: "15% off",
+  },
 ];
 
 export const VERIFIED_REVIEWS: RunnerReview[] = [

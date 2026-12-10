@@ -3,7 +3,9 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
   COLORWAY_VARIANTS,
+  MORE_ROAD_RUNNING_ITEMS,
   PRODUCT_META,
+  RECENTLY_VIEWED_ITEMS,
   type ColorwayVariant,
   type ShoeSizeSku,
 } from "@/data/pegasus43";
@@ -17,7 +19,9 @@ import {
   type SizeUnit,
 } from "./SizeSelector";
 import { TechSpecs } from "./TechSpecs";
+import { DeliveryTrustSection } from "./DeliveryTrustSection";
 import { ReviewsSection } from "./ReviewsSection";
+import { ProductCarouselSection } from "./ProductCarouselSection";
 import { StickyActionBar, type StickyCtaMode } from "./StickyActionBar";
 import { PdpSheets, type ActiveSheet, type BagItem } from "./PdpSheets";
 import { PdpSkeleton } from "./PdpSkeleton";
@@ -37,6 +41,9 @@ export function Pegasus43Pdp() {
   const [validationShakeNonce, setValidationShakeNonce] = useState(0);
   const [reviewsPulseNonce, setReviewsPulseNonce] = useState(0);
   const [isWishlisted, setIsWishlisted] = useState(false);
+  const [wishlistedCarouselIds, setWishlistedCarouselIds] = useState<
+    Record<string, boolean>
+  >({});
   const [bagItems, setBagItems] = useState<BagItem[]>([]);
   const [addedFeedback, setAddedFeedback] = useState(false);
   const [notifyFeedback, setNotifyFeedback] = useState(false);
@@ -195,6 +202,13 @@ export function Pegasus43Pdp() {
     scheduleFeedbackReset(setAddedFeedback);
   };
 
+  const toggleCarouselWishlist = (itemId: string) => {
+    setWishlistedCarouselIds((prev) => ({
+      ...prev,
+      [itemId]: !prev[itemId],
+    }));
+  };
+
   const ctaMode: StickyCtaMode = (() => {
     if (notifyFeedback) return "notified";
     if (selectedSoldOutSku) return "notify";
@@ -222,9 +236,10 @@ export function Pegasus43Pdp() {
         disabled={!isReady}
         onBackClick={() => scrollToElement("top")}
         onSearchClick={() => setActiveSheet("search")}
+        onMenuClick={() => setActiveSheet("menu")}
       />
 
-      <main className="pb-[84px]">
+      <main className="pb-[104px]">
         {/* Section 1: Hero Photo Carousel (375x375px, 1:1) */}
         <HeroCarousel
           slides={activeVariant.heroSlides}
@@ -273,11 +288,38 @@ export function Pegasus43Pdp() {
           disabled={!isReady}
         />
 
+        {/* Delivery Check & Purchase Trust Module */}
+        <DeliveryTrustSection
+          disabled={!isReady}
+          onOpenReturnKnowMore={() => setActiveSheet("return-policy")}
+          onOpenDeliveryKnowMore={() => setActiveSheet("delivery-info")}
+        />
+
         {/* Section 5: Customer Reviews & Fit Scale */}
         <ReviewsSection
           reviewsPulseNonce={reviewsPulseNonce}
           disabled={!isReady}
           onReadAllReviews={() => setActiveSheet("reviews")}
+        />
+
+        {/* Section 6: Category Cross-Sell Carousel */}
+        <ProductCarouselSection
+          id="more-road-running"
+          heading="More From Road Running"
+          items={MORE_ROAD_RUNNING_ITEMS}
+          wishlistedIds={wishlistedCarouselIds}
+          disabled={!isReady}
+          onToggleWishlist={toggleCarouselWishlist}
+        />
+
+        {/* Section 7: Recently Viewed Carousel */}
+        <ProductCarouselSection
+          id="recently-viewed"
+          heading="Recently Viewed"
+          items={RECENTLY_VIEWED_ITEMS}
+          wishlistedIds={wishlistedCarouselIds}
+          disabled={!isReady}
+          onToggleWishlist={toggleCarouselWishlist}
         />
       </main>
 

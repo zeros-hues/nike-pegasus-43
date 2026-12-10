@@ -144,7 +144,7 @@ export function HeroCarousel({ slides, variantKey }: HeroCarouselProps) {
                     prev[slide.id] ? prev : { ...prev, [slide.id]: true }
                   )
                 }
-                className={`w-full h-full object-cover select-none transition-opacity duration-[240ms] [transition-timing-function:var(--ease-nike-out)] nike-motion-safe ${
+                className={`w-full h-full object-contain select-none transition-opacity duration-[240ms] [transition-timing-function:var(--ease-nike-out)] nike-motion-safe ${
                   isLoaded || index === 0 ? "opacity-100" : "opacity-0"
                 }`}
               />

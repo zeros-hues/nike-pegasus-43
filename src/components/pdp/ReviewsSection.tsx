@@ -125,7 +125,7 @@ export function ReviewsSection({
         {topReviews.map((review) => (
           <article
             key={review.id}
-            className="border border-[#CACACB] rounded-none bg-[#FFFFFF] p-4"
+            className="min-h-[149px] border border-[#CACACB] rounded-none bg-[#FFFFFF] p-4"
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
