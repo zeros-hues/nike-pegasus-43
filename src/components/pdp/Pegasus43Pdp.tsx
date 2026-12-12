@@ -29,6 +29,7 @@ import { PdpSkeleton } from "./PdpSkeleton";
 export function Pegasus43Pdp() {
   const [isReady, setIsReady] = useState(false);
   const [showSkeletonPreview, setShowSkeletonPreview] = useState(false);
+  const [isSimulatedLoading, setIsSimulatedLoading] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeVariantId, setActiveVariantId] = useState<string>(
     COLORWAY_VARIANTS[0].id
@@ -50,6 +51,11 @@ export function Pegasus43Pdp() {
   const [activeSheet, setActiveSheet] = useState<ActiveSheet>("none");
 
   const feedbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const simLoadingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const menuTapRef = useRef<{ count: number; lastAt: number }>({
+    count: 0,
+    lastAt: 0,
+  });
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -83,10 +89,13 @@ export function Pegasus43Pdp() {
       if (feedbackTimerRef.current) {
         clearTimeout(feedbackTimerRef.current);
       }
+      if (simLoadingTimerRef.current) {
+        clearTimeout(simLoadingTimerRef.current);
+      }
     };
   }, []);
 
-  if (showSkeletonPreview) {
+  if (showSkeletonPreview || isSimulatedLoading) {
     return <PdpSkeleton />;
   }
 
@@ -216,6 +225,26 @@ export function Pegasus43Pdp() {
     return "add";
   })();
 
+  const handleMenuTap = () => {
+    const now = Date.now();
+    const withinWindow = now - menuTapRef.current.lastAt <= 650;
+    const nextCount = withinWindow ? menuTapRef.current.count + 1 : 1;
+    menuTapRef.current = { count: nextCount, lastAt: now };
+
+    if (nextCount >= 3) {
+      menuTapRef.current = { count: 0, lastAt: 0 };
+      setActiveSheet("none");
+      setIsSimulatedLoading(true);
+      if (simLoadingTimerRef.current) {
+        clearTimeout(simLoadingTimerRef.current);
+      }
+      simLoadingTimerRef.current = setTimeout(() => {
+        setIsSimulatedLoading(false);
+        simLoadingTimerRef.current = null;
+      }, 6000);
+    }
+  };
+
   return (
     <div
       id="top"
@@ -235,6 +264,7 @@ export function Pegasus43Pdp() {
         isScrolled={isScrolled}
         disabled={!isReady}
         onSearchClick={() => setActiveSheet("search")}
+        onMenuClick={handleMenuTap}
       />
 
       <main className="pb-[104px]">

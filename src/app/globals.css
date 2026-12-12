@@ -63,18 +63,39 @@ body {
   display: none;
 }
 
-@keyframes skeleton-breathe {
-  0%,
-  100% {
-    opacity: 1;
+@keyframes skeleton-sweep {
+  0% {
+    transform: translate3d(-100%, 0, 0);
   }
-  50% {
-    opacity: 0.68;
+  100% {
+    transform: translate3d(100%, 0, 0);
   }
 }
 
-.skeleton-pulse {
-  animation: skeleton-breathe 1.8s ease-in-out infinite;
+@layer components {
+  .skeleton-pulse {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .skeleton-pulse::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      105deg,
+      rgba(255, 255, 255, 0) 26%,
+      rgba(255, 255, 255, 0.58) 44%,
+      rgba(255, 255, 255, 0.94) 50%,
+      rgba(255, 255, 255, 0.58) 56%,
+      rgba(255, 255, 255, 0) 74%
+    );
+    transform: translate3d(-100%, 0, 0);
+    animation: skeleton-sweep 1.45s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    will-change: transform;
+  }
 }
 
 @keyframes nike-heart-pulse {
@@ -213,6 +234,7 @@ body {
   }
 
   .skeleton-pulse,
+  .skeleton-pulse::after,
   .nike-heart-pulse,
   .nike-bag-bump,
   .nike-status-enter,
@@ -222,6 +244,10 @@ body {
   .nike-sheet-enter,
   .nike-reviews-focus {
     animation: none !important;
+  }
+
+  .skeleton-pulse::after {
+    opacity: 0 !important;
   }
 
   .nike-motion-safe {

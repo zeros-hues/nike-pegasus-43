@@ -68,15 +68,15 @@ export function PdpSkeleton() {
       </header>
 
       <main className="pb-[104px]">
-        {/* Section 1: Exact 1:1 Studio Hero Skeleton (No icons, flat #F6F6F6 + 4px track) */}
+        {/* Section 1: Exact 1:1 Studio Hero Skeleton (No icons, #E2E2E4 + crisp shimmer sweep + 4px track) */}
         <section
           aria-label="Loading product gallery"
-          className="relative w-full aspect-square bg-[#F6F6F6] overflow-hidden"
+          className="relative w-full aspect-square bg-[#E2E2E4] overflow-hidden"
         >
           <div
             data-testid="main-photo"
             aria-hidden="true"
-            className="w-full h-full bg-[#F6F6F6]"
+            className="w-full aspect-square bg-[#E2E2E4] skeleton-pulse"
           />
           <div
             aria-hidden="true"
@@ -501,7 +501,7 @@ export function PdpSkeleton() {
                   key={card}
                   className="w-[192px] h-[300px] shrink-0 flex flex-col"
                 >
-                  <div className="w-[192px] h-[192px] bg-[#F5F5F5] skeleton-pulse" />
+                  <div className="w-[192px] h-[192px] bg-[#E5E5E5] skeleton-pulse" />
                   <div className="h-[108px] pt-2.5 flex flex-col justify-start">
                     <div className="h-[16px] flex items-center">
                       <div className="h-[11px] w-[46px] bg-[#F5F5F5] skeleton-pulse" />

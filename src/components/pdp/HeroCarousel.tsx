@@ -126,7 +126,11 @@ export function HeroCarousel({ slides, variantKey }: HeroCarouselProps) {
           return (
             <div
               key={slide.id}
-              className="relative w-full h-full shrink-0 snap-center bg-[#F6F6F6]"
+              className={`relative w-full h-full shrink-0 snap-center ${
+                isLoaded || index === 0
+                  ? "bg-[#F6F6F6]"
+                  : "bg-[#E2E2E4] skeleton-pulse"
+              }`}
             >
               <Image
                 src={slide.src}
